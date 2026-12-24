@@ -1,167 +1,134 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BellRing, CalendarCheck2, CheckCircle2, Database, FileSignature, PhoneCall, PhoneMissed, Repeat2, X } from "lucide-react";
+import { ArrowRight, BellRing, CalendarCheck2, CheckCircle2, Database, FileSignature, PhoneCall, Repeat2, X } from "lucide-react";
 import { WithPh } from "../site/Ph";
+import { SceneWithout, SceneWith } from "./LeadScenes";
 
-// The lead's journey, told as you scroll. Each step: what goes wrong without an
-// operations team, what happens with us, and who does it (AI or a person).
-// Scene pictures are drawn stand-ins; Saif can swap in real photos later.
-const STEPS = [
-  {
-    time: "11:04 PM",
-    title: "A motivated seller calls.",
-    without: "Voicemail. They call the next buyer on Google.",
-    with: "An instant text goes out and a caller is assigned.",
-    who: ["ai"],
-    Icon: BellRing,
-  },
-  {
-    time: "11:06 PM",
-    title: "Called back in {ph:minutes}.",
+// One lead's journey, side by side: what happens without an operations team
+// (left) and with ProAgent VA (right). The section pins while you scroll and
+// each scroll step moves the story forward. Scenes are animations for now;
+// photos can replace them later.
+export const STEPS = [
+  { time: "11:04 PM", title: "A motivated seller calls.", Icon: BellRing, who: ["ai"],
+    without: "Voicemail. They hang up and call the next buyer on Google.",
+    with: "An instant text goes out and a caller is assigned." },
+  { time: "11:06 PM", title: "Time to call back.", Icon: PhoneCall, who: ["human"],
     without: "Called back the next afternoon. They've already talked to two buyers.",
-    with: "A trained caller reaches them while they're still on their phone.",
-    who: ["human"],
-    Icon: PhoneCall,
-  },
-  {
-    time: "11:14 PM",
-    title: "Qualified with your script.",
-    without: "Notes on a sticky pad. Nobody knows the timeline or the price.",
-    with: "Condition, timeline, motivation and asking price — captured every time.",
-    who: ["human"],
-    Icon: CheckCircle2,
-  },
-  {
-    time: "11:15 PM",
-    title: "Logged in your CRM.",
-    without: "Half the lead is in a text thread. The rest is lost.",
-    with: "AI fills the record from the call; a person checks it before it's saved.",
-    who: ["ai", "human"],
-    Icon: Database,
-  },
-  {
-    time: "Next morning",
-    title: "Appointment on your calendar.",
-    without: "Your acquisitions rep starts the day chasing.",
-    with: "Your rep wakes up to a booked appointment and a full lead summary.",
-    who: ["human"],
-    Icon: CalendarCheck2,
-  },
-  {
-    time: "Weeks 1–8",
-    title: "Followed up until they're ready.",
-    without: "One call, then forgotten. Most deals are lost here.",
-    with: "AI schedules every touch; people make the calls that matter.",
-    who: ["ai", "human"],
-    Icon: Repeat2,
-  },
-  {
-    time: "Day {ph:X}",
-    title: "Under contract.",
-    without: "",
-    with: "You did the deal. We ran everything behind it.",
-    who: ["you"],
-    Icon: FileSignature,
-  },
+    with: "A trained caller reaches them in {ph:minutes}, while they're still on their phone." },
+  { time: "11:14 PM", title: "Qualifying the seller.", Icon: CheckCircle2, who: ["human"],
+    without: "A few notes on a sticky pad. Nobody knows the timeline or the price.",
+    with: "Condition, timeline, motivation and asking price — captured with your script." },
+  { time: "11:15 PM", title: "Recording the lead.", Icon: Database, who: ["ai", "human"],
+    without: "Half the details are in a text thread. The rest are lost.",
+    with: "AI fills the CRM record from the call; a person checks it before it's saved." },
+  { time: "Next morning", title: "Setting the appointment.", Icon: CalendarCheck2, who: ["human"],
+    without: "Your acquisitions rep starts the day chasing cold leads.",
+    with: "Your rep wakes up to a booked appointment and a full lead summary." },
+  { time: "Weeks 1–8", title: "Following up.", Icon: Repeat2, who: ["ai", "human"],
+    without: "One call, then forgotten. This is where most deals are lost.",
+    with: "AI schedules every touch; people make the calls that matter." },
+  { time: "Day {ph:X}", title: "The outcome.", Icon: FileSignature, who: ["you"],
+    without: "The seller signs with another buyer. You paid for the lead anyway.",
+    with: "Under contract. You did the deal — we ran everything behind it." },
 ];
 
-const WHO = {
-  ai: <span className="tag-ai">AI</span>,
-  human: <span className="tag-human">Person</span>,
-  you: <span className="chip bg-brand-green/15 text-brand-green ring-1 ring-brand-green/40">You</span>,
-};
-
-function Scene({ i }) {
-  const s = STEPS[i];
-  const tints = ["#1E3A8A", "#0E4A7A", "#1E3A8A", "#16286A", "#0E4A7A", "#1E3A8A", "#14532D"];
+function LeadCard({ s, i }) {
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-white/10 shadow-2xl" style={{ background: `radial-gradient(80% 70% at 30% 20%, ${tints[i]}, #081029 75%)` }}>
-      <div aria-hidden className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
-      <span className="absolute left-4 top-4 rounded-full bg-black/40 px-3 py-1 text-[12px] font-semibold text-white/70">Photo placeholder — scene {i + 1}</span>
-      <div className="absolute inset-0 grid place-items-center p-6">
-        <div className="w-full max-w-[340px] rounded-3xl bg-white p-5 text-navy-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]">
-          <div className="flex items-center justify-between text-[13px] font-semibold text-body-muted">
-            <span><WithPh text={s.time} /></span>
-            <span className="flex gap-1">{s.who.map((w) => <span key={w} className={`h-2.5 w-2.5 rounded-full ${w === "ai" ? "bg-brand-sky" : w === "human" ? "bg-brand-amber" : "bg-green-500"}`} />)}</span>
-          </div>
-          <div className="mt-4 flex items-center gap-4">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white" style={{ background: "linear-gradient(135deg,#FF6A00,#FFA048)" }}>
-              <s.Icon className="h-7 w-7" />
-            </span>
-            <div>
-              <p className="text-[19px] font-bold leading-tight"><WithPh text={s.title} /></p>
-              <p className="mt-1 text-[14px] text-body-muted">Seller lead · 3 bed · <span className="ph">city</span></p>
-            </div>
-          </div>
-          {i === 0 && <div className="mt-4 flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-[14px] font-semibold text-red-700"><PhoneMissed className="h-4 w-4" /> Missed call — after hours</div>}
-          {i > 0 && i < 6 && (
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-mist-200">
-              <div className="h-full rounded-full" style={{ width: `${(i / 6) * 100}%`, background: "linear-gradient(90deg,#2563EB,#5BB8F5)" }} />
-            </div>
-          )}
-          {i === 6 && <div className="mt-4 flex items-center gap-2 rounded-xl bg-green-50 px-3 py-2 text-[14px] font-semibold text-green-700"><CheckCircle2 className="h-4 w-4" /> Contract signed</div>}
-        </div>
+    <div key={i} className="story-in w-full rounded-[28px] bg-white p-6 text-navy-900 shadow-[0_40px_80px_-30px_rgba(0,0,0,.7),0_0_0_1px_rgba(255,255,255,.4)]">
+      <div className="flex items-center justify-between text-[14px] font-semibold text-body-muted">
+        <span><WithPh text={s.time} /></span>
+        <span className="flex gap-1.5">{s.who.map((w) => <span key={w} className={`chip ${w === "ai" ? "bg-sky-100 text-sky-800" : w === "human" ? "bg-orange-100 text-orange-800" : "bg-green-100 text-green-800"}`}>{w === "ai" ? "AI" : w === "human" ? "Person" : "You"}</span>)}</span>
       </div>
+      <span className="mt-5 grid h-16 w-16 place-items-center rounded-2xl text-white" style={{ background: "linear-gradient(135deg,#FF6A00,#FFA048)" }}>
+        <s.Icon className="h-8 w-8" />
+      </span>
+      <p className="mt-4 text-[24px] font-extrabold leading-tight">{s.title}</p>
+      <div className="mt-4 rounded-2xl bg-mist-50 p-4 text-[15px]">
+        <p className="font-semibold text-navy-900">Seller lead</p>
+        <p className="text-body-muted">3 bed · needs repairs · <span className="ph">city</span></p>
+      </div>
+      <p className="mt-4 text-[14px] font-semibold text-body-muted">Step {i + 1} of {STEPS.length}</p>
     </div>
   );
 }
 
-function Step({ s, i, setActive }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setActive(i), { rootMargin: "-45% 0px -45% 0px" });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, [i, setActive]);
+function Side({ s, i, good }) {
   return (
-    <div ref={ref} className="flex min-h-0 flex-col justify-center py-8 lg:min-h-[68vh] lg:py-0">
-      <div className="mb-6 lg:hidden"><Scene i={i} /></div>
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="text-[15px] font-bold text-brand-amber"><WithPh text={s.time} /></span>
-        {s.who.map((w) => <span key={w}>{WHO[w]}</span>)}
+    <div key={i} className={`story-in flex h-full flex-col rounded-[28px] p-6 ${good ? "border border-brand-green/30 bg-[linear-gradient(160deg,rgba(37,99,235,.25),rgba(74,222,128,.08))]" : "border border-red-400/20 bg-[linear-gradient(160deg,rgba(80,20,30,.45),rgba(30,30,45,.5))]"}`}>
+      <p className={`flex items-center gap-2 text-[15px] font-bold ${good ? "text-brand-green" : "text-red-300"}`}>
+        {good ? <CheckCircle2 className="h-5 w-5" /> : <X className="h-5 w-5" />}
+        {good ? "With ProAgent VA" : "Without an operations team"}
+      </p>
+      <div className="mt-4 grid flex-1 place-items-center rounded-2xl bg-black/25 p-4" aria-hidden>
+        {good ? <SceneWith i={i} /> : <SceneWithout i={i} />}
       </div>
-      <h3 className="mt-3 text-[30px] font-extrabold leading-tight sm:text-[38px]"><WithPh text={s.title} /></h3>
-      <div className="panel mt-6 grid gap-4 p-6">
-        {s.without && (
-          <p className="flex gap-3 text-[17px] text-soft">
-            <X className="mt-1 h-5 w-5 shrink-0 text-red-400" /><span><span className="font-semibold text-white">Without an operations team:</span> {s.without}</span>
-          </p>
-        )}
-        <p className="flex gap-3 text-[17px] text-white">
-          <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-brand-green" /><span><span className="font-semibold">With ProAgent VA:</span> {s.with}</span>
-        </p>
-      </div>
+      <p className={`mt-4 text-[18px] leading-snug ${good ? "text-white" : "text-[#E6C9CE]"}`}><WithPh text={good ? s.with : s.without} /></p>
     </div>
   );
 }
 
 export default function LeadStory() {
-  const [active, setActive] = useState(0);
+  const ref = useRef(null);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const on = () => {
+      const el = ref.current;
+      if (!el || window.innerWidth < 1024) return;
+      const r = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      const p = Math.min(0.999, Math.max(0, -r.top / total));
+      setI(Math.floor(p * STEPS.length));
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, []);
+  const s = STEPS[i];
+
   return (
     <section className="bg-deep-alt relative" aria-labelledby="story-title">
-      <div className="wrap pt-24">
-        <div className="max-w-3xl">
-          <p className="mb-3 text-[16px] font-semibold text-brand-amber">Follow one lead</p>
-          <h2 id="story-title" className="h-section">What happens to a lead at 11pm — with and without us.</h2>
-          <p className="lead mt-5 text-soft">Scroll to follow one seller from the first call to a signed contract.</p>
-          <a href="#after-story" className="mt-4 inline-block text-[15px] font-semibold text-white/70 underline underline-offset-4 hover:text-white">Skip the story</a>
-        </div>
+      <div className="wrap pb-6 pt-24 text-center">
+        <p className="mb-3 text-[16px] font-semibold text-brand-amber">Follow one lead</p>
+        <h2 id="story-title" className="h-section mx-auto max-w-3xl">Same lead. Two very different outcomes.</h2>
+        <p className="lead mx-auto mt-5 max-w-2xl text-soft">A seller calls at 11pm. Scroll to see what happens without an operations team — and with one.</p>
+        <a href="#after-story" className="mt-3 inline-block text-[15px] font-semibold text-white/70 underline underline-offset-4 hover:text-white">Skip the story</a>
       </div>
-      <div className="wrap grid gap-10 pb-24 lg:grid-cols-2 lg:gap-16">
-        <div className="hidden lg:block">
-          <div className="sticky top-[14vh] py-10">
-            <Scene i={active} />
-            <div className="mt-6 flex gap-2" aria-hidden>
-              {STEPS.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i <= active ? "bg-brand-orange" : "bg-white/15"}`} />)}
+
+      {/* Desktop: pinned, scroll-driven */}
+      <div ref={ref} className="relative hidden lg:block" style={{ height: `${STEPS.length * 75 + 25}vh` }}>
+        <div className="sticky top-0 flex h-screen flex-col justify-center pt-16">
+          <div className="wrap">
+            <div className="mb-6 flex items-center gap-4">
+              <span className="w-28 text-[16px] font-bold text-brand-amber"><WithPh text={s.time} /></span>
+              <div className="flex flex-1 gap-2" aria-hidden>
+                {STEPS.map((_, k) => <span key={k} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${k <= i ? "bg-brand-orange" : "bg-white/15"}`} />)}
+              </div>
+            </div>
+            <div className="grid min-h-[480px] grid-cols-[1fr_340px_1fr] items-stretch gap-6" aria-live="polite">
+              <Side s={s} i={i} good={false} />
+              <div className="flex items-center"><LeadCard s={s} i={i} /></div>
+              <Side s={s} i={i} good />
+            </div>
+            <div className={`mt-8 text-center transition-opacity duration-500 ${i === STEPS.length - 1 ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+              <Link to="/free-audit" className="btn btn-primary" tabIndex={i === STEPS.length - 1 ? 0 : -1}>See how many leads you're losing <ArrowRight className="h-5 w-5" /></Link>
             </div>
           </div>
         </div>
-        <div>
-          {STEPS.map((s, i) => <Step key={i} s={s} i={i} setActive={setActive} />)}
-          <div className="pt-6">
-            <Link to="/free-audit" className="btn btn-primary">See how many leads you're losing <ArrowRight className="h-5 w-5" /></Link>
+      </div>
+
+      {/* Mobile and tablet: every step stacked */}
+      <div className="wrap grid gap-12 pb-20 pt-6 lg:hidden">
+        {STEPS.map((st, k) => (
+          <div key={k}>
+            <LeadCard s={st} i={k} />
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Side s={st} i={k} good={false} />
+              <Side s={st} i={k} good />
+            </div>
           </div>
-        </div>
+        ))}
+        <Link to="/free-audit" className="btn btn-primary">See how many leads you're losing <ArrowRight className="h-5 w-5" /></Link>
       </div>
       <span id="after-story" />
     </section>
