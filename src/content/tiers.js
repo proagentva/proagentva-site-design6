@@ -1,0 +1,76 @@
+// The four tiers. Names, outcomes and inclusions are a first draft for layout —
+// Saif to confirm. Prices stay as placeholders until pricing is final.
+export const TIERS = [
+  {
+    slug: "starter",
+    name: "Starter",
+    who: "Just getting started",
+    whoLong: "New investors and agents doing their first deals",
+    outcome: "Never miss a lead.",
+    summary: "Every inbound call, text and form answered fast, logged in your CRM and followed up — so the leads you pay for don't go to the next buyer.",
+    includes: [
+      "Inbound lead answering and call-backs",
+      "Lead qualification with your script",
+      "CRM entry and clean-up",
+      "Follow-up reminders and texts",
+      "Weekly results report",
+    ],
+    tools: "Setup in the tools you already use",
+    highlight: false,
+  },
+  {
+    slug: "growth",
+    name: "Growth",
+    who: "Doing deals, ready to scale",
+    whoLong: "Wholesalers and investors closing deals every month",
+    outcome: "A full acquisition engine.",
+    summary: "Outbound calling, lead management, data and follow-up run as one system, measured every week against the numbers that matter: contacts, appointments and contracts.",
+    includes: [
+      "Everything in Starter",
+      "Cold calling team with QA on every caller",
+      "Skip tracing, list building and data hygiene",
+      "Appointment setting for your acquisitions rep",
+      "Access to our in-house apps (CRM Pro, Get ARV)",
+      "Bi-weekly strategy call",
+    ],
+    tools: "Includes our in-house apps",
+    highlight: true,
+  },
+  {
+    slug: "full-operations",
+    name: "Full Operations",
+    who: "Established, multi-market",
+    whoLong: "Established wholesalers, multi-market home buyers and investment firms",
+    outcome: "We run the back end.",
+    summary: "Acquisitions, marketing and back office handled by one team with one point of contact — plus custom tools built around how your business actually works.",
+    includes: [
+      "Everything in Growth",
+      "Google, Meta and PPC campaigns managed",
+      "Admin, transaction coordination and bookkeeping",
+      "Dedicated operations manager",
+      "Custom-built internal tools included",
+      "Monthly performance review",
+    ],
+    tools: "Custom tools included",
+    highlight: false,
+  },
+  {
+    slug: "enterprise",
+    name: "Enterprise",
+    who: "Brokerages and large teams",
+    whoLong: "Brokerages, property managers and high-performing teams",
+    outcome: "A complete operations department.",
+    summary: "A department-sized team built to your structure, with documented processes, reporting to your leadership and software built for your workflows.",
+    includes: [
+      "Everything in Full Operations",
+      "Team sized and structured to your org",
+      "Documented SOPs for every role",
+      "Custom software and integrations",
+      "Executive reporting",
+    ],
+    tools: "Custom software and integrations",
+    highlight: false,
+  },
+];
+
+export const tierBySlug = (slug) => TIERS.find((t) => t.slug === slug);
