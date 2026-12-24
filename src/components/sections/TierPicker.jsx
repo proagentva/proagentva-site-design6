@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Dock from "../site/Dock";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import SectionHead from "../site/SectionHead";
@@ -13,6 +14,7 @@ export default function TierPicker() {
   return (
     <section className="bg-deep py-24" aria-labelledby="picker-title">
       <div className="wrap">
+        <div className="mb-8 hidden justify-center lg:flex"><Dock size={90} /></div>
         <SectionHead dark center kicker="Built for your stage" title={<span id="picker-title">Which one are you?</span>} sub="Pick where your business is today. We'll show you the system built for it." />
         <Reveal className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Business stage">
           {TIERS.map((x, i) => (

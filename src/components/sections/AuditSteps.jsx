@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Dock from "../site/Dock";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import SectionHead from "../site/SectionHead";
 import Reveal from "../site/Reveal";
@@ -14,6 +15,7 @@ export default function AuditSteps({ showGuarantee = true }) {
   return (
     <section className="bg-deep py-24">
       <div className="wrap">
+        <div className="mb-8 hidden justify-center lg:flex"><Dock size={90} /></div>
         <SectionHead dark center kicker="How it starts" title="A free operations audit. No pitch — just your numbers." />
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {STEPS.map(([t, d], i) => (

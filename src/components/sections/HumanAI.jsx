@@ -1,4 +1,5 @@
 import { Bot, UserRound, ShieldCheck } from "lucide-react";
+import Dock from "../site/Dock";
 import SectionHead from "../site/SectionHead";
 import Reveal from "../site/Reveal";
 
@@ -18,7 +19,8 @@ export default function HumanAI() {
           </Reveal>
           <Reveal delay={100} className="flex items-center justify-center">
             <div className="rounded-3xl px-6 py-8 text-center text-white shadow-xl lg:w-[220px]" style={{ background: "linear-gradient(160deg,#0F1D4A,#1E3A8A)" }}>
-              <ShieldCheck className="mx-auto h-9 w-9 text-brand-amber" />
+              <ShieldCheck className="mx-auto h-9 w-9 text-brand-amber lg:hidden" />
+              <Dock size={64} className="mx-auto hidden lg:block" />
               <p className="mt-3 text-[20px] font-bold leading-snug">You get speed and judgment.</p>
               <p className="mt-2 text-[15px] text-soft">One team, one point of contact.</p>
             </div>

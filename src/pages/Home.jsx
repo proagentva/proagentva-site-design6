@@ -1,10 +1,12 @@
 import PageShell from "@/components/site/PageShell";
+import FloatingLogo from "@/components/site/FloatingLogo";
+import AuditForm from "@/components/site/AuditForm";
+import Reveal from "@/components/site/Reveal";
 import ContactBlock from "@/components/site/ContactBlock";
 import usePageMeta from "@/hooks/usePageMeta";
 import HeroHome from "@/components/sections/HeroHome";
 import LogoWall from "@/components/sections/LogoWall";
 import StatementReveal from "@/components/sections/StatementReveal";
-import LeadStory from "@/components/sections/LeadStory";
 import HumanAI from "@/components/sections/HumanAI";
 import ResultsCards from "@/components/sections/ResultsCards";
 import TierPicker from "@/components/sections/TierPicker";
@@ -25,10 +27,10 @@ export default function Home() {
   });
   return (
     <PageShell>
+      <FloatingLogo />
       <HeroHome />
       <LogoWall />
       <StatementReveal />
-      <LeadStory />
       <HumanAI />
       <ResultsCards />
       <TierPicker />
@@ -39,6 +41,16 @@ export default function Home() {
       <Reviews />
       <TeamTrust />
       <AuditSteps />
+      <section id="audit" className="bg-light py-24">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-2">
+          <Reveal>
+            <p className="mb-3 text-[16px] font-semibold text-brand-orange">Free operations audit</p>
+            <h2 className="h-section text-navy-900">See where your deals are leaking.</h2>
+            <p className="lead mt-5 text-body-muted">30 minutes, your numbers, a written plan you keep — whether you work with us or not.</p>
+          </Reveal>
+          <Reveal delay={100}><AuditForm id="home-audit" /></Reveal>
+        </div>
+      </section>
       <FaqList />
       <ContactBlock />
     </PageShell>

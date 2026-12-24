@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Dock from "../site/Dock";
 import { ArrowRight } from "lucide-react";
 import SectionHead from "../site/SectionHead";
 import Reveal from "../site/Reveal";
@@ -33,7 +34,7 @@ export default function ResultsCards() {
       <div className="wrap">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHead kicker="Results" title="Real clients. Real numbers." sub="Every number here comes from a client's own CRM, dialer or ad account." />
-          <Reveal><Link to="/results" className="btn btn-outline">All results <ArrowRight className="h-5 w-5" /></Link></Reveal>
+          <Reveal className="flex items-center gap-6"><Dock size={84} className="hidden lg:block" /><Link to="/results" className="btn btn-outline">All results <ArrowRight className="h-5 w-5" /></Link></Reveal>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">{CASES.map((c, i) => <CaseCard key={i} c={c} i={i} />)}</div>
       </div>

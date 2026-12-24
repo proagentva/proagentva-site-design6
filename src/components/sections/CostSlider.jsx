@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Dock from "../site/Dock";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import SectionHead from "../site/SectionHead";
@@ -19,7 +20,10 @@ export default function CostSlider() {
   return (
     <section className="bg-mist py-24">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-        <SectionHead kicker="Cost comparison" title="What the same hours cost in-house." sub="Move the slider to your weekly hours. U.S. figures are wages only — before payroll tax, benefits, training and turnover." />
+        <div>
+          <SectionHead kicker="Cost comparison" title="What the same hours cost in-house." sub="Move the slider to your weekly hours. U.S. figures are wages only — before payroll tax, benefits, training and turnover." />
+          <Dock size={90} className="mt-12 hidden lg:block" />
+        </div>
         <Reveal className="card p-8 sm:p-10">
           <label htmlFor="hours" className="flex items-baseline justify-between text-[18px] font-semibold text-navy-900">
             Hours per week <span className="text-[34px] font-extrabold">{hrs}</span>

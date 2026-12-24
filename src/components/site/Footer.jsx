@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="bg-[#060C22] text-white">
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr]">
         <div>
-          <Logo />
+          <Logo dock />
           <p className="mt-5 max-w-sm text-[16px] text-soft">We run the operations behind U.S. real estate businesses — acquisitions, marketing, back office and the tools that hold it together.</p>
           <div className="mt-6 grid gap-2.5 text-[16px]">
             {PHONES.map((p) => (

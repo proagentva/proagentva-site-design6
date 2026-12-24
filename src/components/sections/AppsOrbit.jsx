@@ -67,7 +67,8 @@ export default function AppsOrbit() {
           <div aria-hidden className="absolute inset-[24%] rounded-full border border-white/10" />
           <div aria-hidden className="orbit-glow absolute inset-[34%] rounded-full bg-[radial-gradient(circle,rgba(255,106,0,.45),rgba(37,99,235,.25)_45%,transparent_70%)] blur-xl" />
           <div className="absolute inset-[38%] grid place-items-center rounded-full border border-white/20 bg-white shadow-[0_0_80px_rgba(255,106,0,.35)]">
-            <LogoMark className="h-[62%] w-[62%]" />
+            <LogoMark className="float-hide h-[62%] w-[62%] transition-opacity" />
+            <span data-dock="" data-size="" className="dock absolute inset-[19%]" aria-hidden />
           </div>
           <div aria-hidden className="hidden sm:block">
             {ring(INNER, 0, 26, false)}

@@ -165,3 +165,16 @@
 .anim-confetti { opacity: 0; animation: a-confetti 1.6s ease-in both; }
 @keyframes a-dots { 0% { content: ""; } 33% { content: "."; } 66% { content: ".."; } 100% { content: "..."; } }
 .anim-dots::after { content: ""; animation: a-dots 1.5s steps(1) infinite; }
+
+/* Deal-flow slideshow (public/deal-flow.js) */
+pa-deal-flow { display: block; --deal-top: 0px; --deal-heading: "Plus Jakarta Sans", system-ui, sans-serif; --deal-body: "Plus Jakarta Sans", system-ui, sans-serif; --deal-accent: #ff923c; }
+pa-deal-flow:not(:defined) { min-height: 600px; font-size: 18px; color: #C9D3F0; padding: 24px; }
+
+/* Travelling 3D logo */
+.float-logo { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; will-change: transform, opacity; perspective: 900px; }
+.float-logo .spin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.float-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: visible; }
+.float-logo .glow { position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255,138,31,.35), rgba(37,99,235,.18) 45%, transparent 70%); filter: blur(8px); }
+.dock { display: block; pointer-events: none; }
+@media (min-width: 1024px) { html.has-float .float-hide { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .float-logo { display: none; } html.has-float .float-hide { opacity: 1; } }
