@@ -7,6 +7,7 @@ import usePageMeta from "@/hooks/usePageMeta";
 import HeroHome from "@/components/sections/HeroHome";
 import LogoWall from "@/components/sections/LogoWall";
 import StatementReveal from "@/components/sections/StatementReveal";
+import DealCompare from "@/components/site/DealCompare";
 import HumanAI from "@/components/sections/HumanAI";
 import ResultsCards from "@/components/sections/ResultsCards";
 import TierPicker from "@/components/sections/TierPicker";
@@ -31,6 +32,13 @@ export default function Home() {
       <HeroHome />
       <LogoWall />
       <StatementReveal />
+      <section id="story-title" data-float-hide className="bg-deep-alt">
+        <DealCompare nextId="after-story" />
+        <p className="wrap pb-12 pt-2 text-center text-[14px] text-soft">
+          Example deal. The $15,000 is an illustrative assignment fee (buyer price $185,000 less the $170,000 seller contract), before expenses. Actual results vary.
+        </p>
+      </section>
+      <div id="after-story" tabIndex={-1} />
       <HumanAI />
       <ResultsCards />
       <TierPicker />

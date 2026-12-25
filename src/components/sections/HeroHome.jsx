@@ -1,59 +1,44 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Star } from "lucide-react";
-import DealFlow from "../site/DealFlow";
+import { ArrowRight } from "lucide-react";
+import UsMap from "../site/UsMap";
 import Dock from "../site/Dock";
 import Reveal from "../site/Reveal";
-import { Ph } from "../site/Ph";
+import { US_STATES } from "@/content/usMap";
 
-const RATINGS = ["Upwork", "Fiverr", "Google"];
-const STATS = [
-  { value: "calls made", label: "Calls made for clients" },
-  { value: "leads handled", label: "Leads worked and logged" },
-  { value: "appointments", label: "Appointments set" },
-];
+const CLIENT_STATES = US_STATES.filter((s) => s.a).map((s) => s.a);
 
+// Bold, direct hero: the message does the work; the client-states map glows behind it.
 export default function HeroHome() {
   return (
-    <section className="bg-deep relative overflow-x-clip pb-20 pt-32 sm:pt-36">
-      <div className="wrap relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <Reveal>
-            <p className="chip bg-white/10 text-white ring-1 ring-white/15">
-              <span className="h-2 w-2 rounded-full bg-brand-green" /> Operations partner for U.S. real estate
-            </p>
-            <h1 className="h-display mt-6 !text-[40px] sm:!text-[52px] lg:!text-[58px]">
-              <span className="text-gradient">We run the operations behind your real estate deals.</span>
-            </h1>
-            <p className="lead mt-6 max-w-xl text-soft">
-              From the first call to funds in your account — leads, sellers, contracts, buyers and closing, handled by one accountable team.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/free-audit" className="btn btn-primary">Get your free audit <ArrowRight className="h-5 w-5" /></Link>
-              <Link to="/results" className="btn btn-ghost">See results</Link>
-            </div>
-          </Reveal>
-          <Reveal delay={120} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            {RATINGS.map((r) => (
-              <span key={r} className="inline-flex items-center gap-2 text-[15px] font-semibold text-white">
-                <span className="flex text-brand-amber">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4 fill-current" />)}</span>
-                <Ph>rating</Ph> on {r}
-              </span>
-            ))}
-          </Reveal>
-        </div>
-        <div className="relative min-w-0">
-          <Dock start size={150} className="absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2" />
-          <DealFlow interval={3000} />
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-x-clip bg-[#060C22] pb-20 pt-32 text-white">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_72%_45%,rgba(37,99,235,.32),transparent_70%),radial-gradient(40%_40%_at_10%_100%,rgba(255,106,0,.12),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-[-12%] -z-10 flex w-[85%] items-center opacity-60 sm:right-[-6%] lg:right-[-4%] lg:w-[62%] lg:opacity-100">
+        <div className="map-drift relative w-full">
+          <UsMap variant="hero" />
+          <Dock start size={150} className="absolute left-[62%] top-[46%] -translate-x-1/2 -translate-y-1/2" />
         </div>
       </div>
-      <div className="wrap relative mt-16">
-        <Reveal className="glass grid divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {STATS.map((s) => (
-            <div key={s.label} className="px-6 py-6 sm:px-8">
-              <p className="text-[34px] font-extrabold leading-none text-white"><Ph>{s.value}</Ph></p>
-              <p className="mt-2 text-[16px] text-soft">{s.label}</p>
-            </div>
-          ))}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,#060C22_0%,rgba(6,12,34,.92)_30%,rgba(6,12,34,.35)_55%,transparent_70%)] max-lg:bg-[linear-gradient(180deg,rgba(6,12,34,.55),rgba(6,12,34,.85))]" />
+      <div className="wrap">
+        <Reveal className="max-w-[880px]">
+          <h1 className="text-[46px] font-extrabold uppercase leading-[0.98] tracking-[-0.035em] sm:text-[68px] lg:text-[88px]">
+            You’re not short on leads.
+            <span className="mt-2 block text-[#FF8A2A]">You’re losing them.</span>
+          </h1>
+          <p className="mt-8 max-w-[560px] text-[19px] leading-relaxed text-soft sm:text-[21px]">
+            Missed calls, slow callbacks and forgotten follow-ups kill most deals. We answer, qualify and work every lead — all the way to closing.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link to="/free-audit" className="btn btn-primary min-h-[60px] px-8 text-[17px] uppercase tracking-wide">
+              See if we’re a fit <ArrowRight className="h-5 w-5" />
+            </Link>
+            <span className="text-[14px] font-semibold uppercase tracking-[0.12em] text-[#9FB3DD]">30 minutes · not a pitch · just your numbers</span>
+          </div>
+          <p className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-soft">
+            <span className="h-2.5 w-2.5 rounded-full bg-brand-orange" aria-hidden />
+            Working with investor teams in {CLIENT_STATES.length} states:
+            <span className="font-semibold text-white">{CLIENT_STATES.join(" · ")}</span>
+          </p>
         </Reveal>
       </div>
     </section>

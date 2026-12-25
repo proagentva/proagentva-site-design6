@@ -55,8 +55,15 @@ export default function FloatingLogo() {
       const size = a.size + (b.size - a.size) * t;
       const op = c < a.key ? a.opacity : a.opacity + (b.opacity - a.opacity) * Math.min(1, Math.max(0, (raw - 0.12) * 3));
       const lift = Math.sin(Math.PI * t);
+      let hide = 1;
+      for (const z of document.querySelectorAll("[data-float-hide]")) {
+        const r = z.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const overlap = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+        if (overlap > vh * 0.25) hide = Math.min(hide, Math.max(0, 1 - (overlap - vh * 0.25) / (vh * 0.25)));
+      }
       node.style.width = node.style.height = `${size}px`;
-      node.style.opacity = op.toFixed(3);
+      node.style.opacity = (op * hide).toFixed(3);
       node.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2 - lift * 30}px, 0)`;
       spin.current.style.transform = `rotateY(${t * 360}deg) rotateX(${lift * 18}deg) scale(${1 + lift * 0.15})`;
     };
