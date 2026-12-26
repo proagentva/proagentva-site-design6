@@ -1,45 +1,45 @@
-import { ExternalLink, Quote, Star } from "lucide-react";
+import { useState } from "react";
+import { Play } from "lucide-react";
 import SectionHead from "../site/SectionHead";
 import Reveal from "../site/Reveal";
-import { Ph } from "../site/Ph";
+import { PhBlock } from "../site/Ph";
+import { VIDEO_REVIEWS, WRITTEN_REVIEWS } from "@/content/proof";
 
-// Only real, verifiable reviews go here — each platform links to its source.
-const PLATFORMS = [
-  { name: "Upwork", href: "#", note: "Job Success / rating" },
-  { name: "Fiverr", href: "#", note: "Rating and review count" },
-  { name: "Google", href: "#", note: "Google Business rating" },
-];
+export function VideoReview({ t }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure className="flex h-full flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-coal-900">
+        {playing ? (
+          <iframe src={`https://www.youtube-nocookie.com/embed/${t.videoId}?autoplay=1&rel=0`} title={`${t.name} video review`} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${t.name}'s video review`} className="group h-full w-full">
+            <img src={`https://i.ytimg.com/vi/${t.videoId}/hqdefault.jpg`} alt="" loading="lazy" onError={(e) => (e.target.style.display = "none")} className="h-full w-full scale-[1.35] object-cover" />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+            <span className="absolute bottom-5 left-5 inline-flex items-center gap-3 font-semibold text-white"><span className="grid h-14 w-14 place-items-center rounded-full bg-brand-orange text-[#180800] transition group-hover:scale-105"><Play className="ml-0.5 h-6 w-6 fill-current" /></span>Watch</span>
+          </button>
+        )}
+      </div>
+      <blockquote className="mt-5 text-[19px] leading-relaxed text-coal-900">“{t.quote}”</blockquote>
+      <figcaption className="mt-4 text-[16px] text-body-muted"><span className="font-bold text-coal-900">{t.name}</span><br />{t.company}</figcaption>
+    </figure>
+  );
+}
 
 export default function Reviews() {
   return (
-    <section className="bg-deep-alt py-24">
+    <section className="bg-light py-20 sm:py-24">
       <div className="wrap">
-        <SectionHead dark center kicker="Reviews" title="What clients say — on the record." sub="Every review links back to where it was posted." />
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {PLATFORMS.map((p, i) => (
-            <Reveal key={p.name} delay={i * 80} className="glass flex items-center justify-between gap-4 p-6">
-              <div>
-                <p className="text-[20px] font-bold">{p.name}</p>
-                <p className="mt-1 flex items-center gap-2 text-[15px] text-soft">
-                  <span className="flex text-brand-amber">{[0, 1, 2, 3, 4].map((k) => <Star key={k} className="h-4 w-4 fill-current" />)}</span>
-                  <Ph>{p.note}</Ph>
-                </p>
-              </div>
-              <a href={p.href} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label={`Read our reviews on ${p.name}`}><ExternalLink className="h-5 w-5" /></a>
+        <SectionHead title="Hear it from the people we work with." />
+        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">{VIDEO_REVIEWS.map((t, i) => <Reveal key={t.name} delay={i * 80}><VideoReview t={t} /></Reveal>)}</div>
+        <div className="mt-14 grid gap-8 border-t border-mist-200 pt-10 md:grid-cols-3">
+          {WRITTEN_REVIEWS.map((t) => (
+            <Reveal as="figure" key={t.name}>
+              <blockquote className="text-[19px] leading-relaxed text-coal-900">“{t.quote}”</blockquote>
+              <figcaption className="mt-4 text-[16px] text-body-muted"><span className="font-bold text-coal-900">{t.name}</span><br />{t.company}</figcaption>
             </Reveal>
           ))}
-        </div>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {[0, 1, 2].map((i) => (
-            <Reveal key={i} delay={i * 100} className="card p-7">
-              <Quote className="h-8 w-8 text-brand-orange" />
-              <p className="mt-4 text-[18px] leading-relaxed text-navy-900"><Ph>Real client review, word for word.</Ph></p>
-              <div className="mt-6 flex items-center gap-3">
-                <span className="h-12 w-12 rounded-full border-2 border-dashed border-[#FF8A1F]/70 bg-[#FF8A1F]/5" aria-hidden />
-                <span className="text-[15px]"><span className="block font-semibold text-navy-900"><Ph>Name, company</Ph></span><span className="text-body-muted"><Ph>Source</Ph></span></span>
-              </div>
-            </Reveal>
-          ))}
+          <PhBlock label="A real text message from a client" className="min-h-[200px]" />
         </div>
       </div>
     </section>

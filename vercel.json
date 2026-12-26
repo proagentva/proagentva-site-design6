@@ -4,7 +4,34 @@
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/custom-tools",
+      "destination": "/tools",
+      "permanent": false
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/guarantee",
+      "permanent": false
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/results",
+      "permanent": false
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms",
+      "permanent": false
     }
   ]
 }

@@ -98,7 +98,7 @@
   const box = (x, y, w, h, r, fill, stroke = 'none') =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
   const dot = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-  const txt = (x, y, v, size = 20, c = '#112755', align = 'start', bold = true) =>
+  const txt = (x, y, v, size = 20, c = '#2a2a29', align = 'start', bold = true) =>
     `<text x="${x}" y="${y}" font-size="${size}" fill="${c}" text-anchor="${align}" class="${bold ? 'heavy' : 'normal'}">${v}</text>`;
   const path = (d, f, s = 'none', w = 1) => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
   const at = (x, y, p, scale = 1) => `<g transform="translate(${x} ${y}) scale(${scale})">${p}</g>`;
@@ -107,26 +107,26 @@
   const use = (n, x, y, s = 1) => `<use href="#${n}" transform="translate(${x} ${y}) scale(${s})"/>`;
   const ok = (x, y, r = 15) =>
     dot(x, y, r, '#1ab784') + ico('check', x - r * 0.63, y - r * 0.63, 1.26 * r, 'white');
-  const titleColor = '#112855',
-    slate = '#4c6084',
+  const titleColor = '#2a2a29',
+    slate = '#666665',
     white = '#fff',
     orange = '#ff8b38',
     emerald = '#05714e';
   const panel = (x, y, w, h, r = 22) =>
-    box(x, y + 9, w, h, r, '#020b2447') + box(x, y, w, h, r, 'url(#paper)', '#fff');
+    box(x, y + 9, w, h, r, '#10100f47') + box(x, y, w, h, r, 'url(#paper)', '#fff');
   const portrait = (x, y, n = 0, r = 37) =>
     at(
       x,
       y,
-      dot(0, 0, 40, ['#bfdeff', '#ffdbbc', '#b7eddf', '#dce3fc'][n]) +
-        path('M-29 27Q-26 14 0 14T29 27Q1 53-29 27', ['#376bdb', '#23366c', '#0a8a78', '#744be4'][n]) +
+      dot(0, 0, 40, ['#dbdbda', '#ffdbbc', '#b7eddf', '#e7e7e6'][n]) +
+        path('M-29 27Q-26 14 0 14T29 27Q1 53-29 27', ['#376bdb', '#3b3b3a', '#0a8a78', '#744be4'][n]) +
         box(-7, 7, 14, 14, 6, n === 2 ? '#a55c39' : '#e9a570') +
         box(-14, -22, 28, 36, 13, n === 2 ? '#b97453' : '#ffc38e') +
         path(
           n % 2
             ? 'M-14 0C-24-19-14-29-3-27C11-35 26-18 14 1L10-13Q-2-11-8-17Z'
             : 'M-14 3Q-27-20-11-25Q8-31 17-23Q22-12 13 0L10-15Q0-10-11-13Z',
-          n === 1 ? '#733c2c' : '#14234b',
+          n === 1 ? '#733c2c' : '#272726',
         ) +
         dot(-6, -4, 1.45, '#34221e') +
         dot(6, -4, 1.45, '#34221e') +
@@ -134,44 +134,44 @@
       r / 40,
     );
   const defs = `<defs>
- <linearGradient id="paper" x2="0.15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf1ff"/></linearGradient>
+ <linearGradient id="paper" x2="0.15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f0f0ef"/></linearGradient>
  <linearGradient id="sky" x2=".6" y2="1"><stop stop-color="#58b5ff"/><stop offset="1" stop-color="#2851dc"/></linearGradient>
- <linearGradient id="tile" x2=".3" y2="1"><stop stop-color="#254d87"/><stop offset="1" stop-color="#132e5e"/></linearGradient>
+ <linearGradient id="tile" x2=".3" y2="1"><stop stop-color="#474746"/><stop offset="1" stop-color="#2e2e2d"/></linearGradient>
  <linearGradient id="hot" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#ffc15b"/><stop offset=".53" stop-color="#ff8129"/><stop offset="1" stop-color="#ec5312"/></linearGradient>
- <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#75c4ff"/><stop offset=".57" stop-color="#2968d8"/><stop offset="1" stop-color="#1a387b"/></linearGradient>
+ <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#75c4ff"/><stop offset=".57" stop-color="#2968d8"/><stop offset="1" stop-color="#3d3d3c"/></linearGradient>
  <linearGradient id="hedge" x2=".8" y2=".8"><stop stop-color="#a4f9c9"/><stop offset=".6" stop-color="#32c5a3"/><stop offset="1" stop-color="#097668"/></linearGradient>
- <linearGradient id="lot"><stop stop-color="#3467ce"/><stop offset=".64" stop-color="#1b4aaf"/><stop offset=".641" stop-color="#0b2866"/></linearGradient>
- <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.05" fill="#97bafa" opacity=".33"/></pattern>
+ <linearGradient id="lot"><stop stop-color="#3467ce"/><stop offset=".64" stop-color="#1b4aaf"/><stop offset=".641" stop-color="#2e2e2d"/></linearGradient>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.05" fill="#c4c4c3" opacity=".33"/></pattern>
  <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
  <mask id="soft"><ellipse cx="340" cy="255" rx="351" ry="273" fill="url(#fade)"/></mask>
  <pattern id="shingles" width="21" height="11" patternUnits="userSpaceOnUse"><path d="M0 0H21M0 0v11" stroke="#a83d18" opacity=".25" fill="none"/></pattern>
  <g id="tree">
-  <path d="m-2 0 1-57h6L5 0Z" fill="#0b405b"/>
+  <path d="m-2 0 1-57h6L5 0Z" fill="#2a2a29"/>
   <path d="M0-12C-39-13-18-72-5-91Q1-100 7-89C22-62 32-11 0-12" fill="url(#hedge)"/>
   <path d="M0-3v-68M0-42l-11-13M0-27l10-14" stroke="#167975" stroke-width="2.8" stroke-linecap="round" fill="none"/>
  </g>
- <g id="window">${box(0, 0, 29, 46, 1, '#fff')}${box(2, 2, 25, 42, 1, 'url(#glass)')}<path d="M15 2v42M2 21h25" fill="none" stroke="#edf6ff" stroke-width="2.3"/><path d="M-2 46h33v4H-2Z" fill="#668ccd"/></g>
+ <g id="window">${box(0, 0, 29, 46, 1, '#fff')}${box(2, 2, 25, 42, 1, 'url(#glass)')}<path d="M15 2v42M2 21h25" fill="none" stroke="#f1f1f0" stroke-width="2.3"/><path d="M-2 46h33v4H-2Z" fill="#668ccd"/></g>
  <g id="villa">
   <!-- The same property travels through the story. Coordinates are local to a 360 x 270 plot. -->
-  <ellipse cx="178" cy="206" rx="162" ry="40" fill="#041630" opacity=".26"/>
+  <ellipse cx="178" cy="206" rx="162" ry="40" fill="#151514" opacity=".26"/>
   <path d="M6 167v19q0 7 12 12l191 63q12 4 20-1l117-57q9-4 9-11v-17Z" fill="url(#lot)"/>
-  <path d="M9 163 129 106Q138 101 146 104l200 64q16 6 1 15l-117 57q-9 5-19 2L13 178Q-2 173 9 163Z" fill="#eef8ff" stroke="#cae3ff" stroke-width="3"/>
+  <path d="M9 163 129 106Q138 101 146 104l200 64q16 6 1 15l-117 57q-9 5-19 2L13 178Q-2 173 9 163Z" fill="#f2f2f1" stroke="#e0e0df" stroke-width="3"/>
   <path d="m17 169 120-58 205 65-119 58Z" fill="#65cead"/>
-  <path d="m72 182 66 21 55-28-66-22Z" fill="#c6def7"/>
-  <path d="m128 200 33 11 52-25-32-13Z" fill="#f5fbff"/>
+  <path d="m72 182 66 21 55-28-66-22Z" fill="#dadad9"/>
+  <path d="m128 200 33 11 52-25-32-13Z" fill="#f5f5f4"/>
   ${use('tree', 302, 176, 1.12)}${use('tree', 324, 179, 0.76)}${use('tree', 55, 159, 1.03)}
   <path d="m84 87 129 35v82L84 163Z" fill="url(#paper)"/>
-  <path d="M212 115 252 53 290 79V168L212 204Z" fill="#a0c1fa"/>
+  <path d="M212 115 252 53 290 79V168L212 204Z" fill="#c9c9c8"/>
   <g transform="matrix(1 .316 0 1 84 81)">
-    <rect width="129" height="83" fill="#eff6ff"/>
-    ${repeat(10, (i) => path('M0 ' + i * 8 + 'h129', 'none', '#c4dcf7', 1.35))}
+    <rect width="129" height="83" fill="#f2f2f1"/>
+    ${repeat(10, (i) => path('M0 ' + i * 8 + 'h129', 'none', '#d9d9d8', 1.35))}
     ${use('window', 8, 18, 0.98)}${use('window', 92, 18, 0.98)}
-    ${box(49, 17, 30, 67, 1, '#214896')}${box(52, 20, 24, 64, 1, '#1c3772')}${box(55, 24, 18, 21, 1, 'url(#glass)')}${dot(71, 56, 2, '#ffc060')}
-    <path d="M-3 81h134v6H-3Z" fill="#829ed2"/>
+    ${box(49, 17, 30, 67, 1, '#4b4b4a')}${box(52, 20, 24, 64, 1, '#3a3a39')}${box(55, 24, 18, 21, 1, 'url(#glass)')}${dot(71, 56, 2, '#ffc060')}
+    <path d="M-3 81h134v6H-3Z" fill="#a7a7a6"/>
   </g>
   <g transform="matrix(1 -.465 0 1 213 121)">
     ${use('window', 10, 12, 0.88)}${use('window', 44, 12, 0.88)}
-    <path d="M0 80h78v6H0Z" fill="#5e83bf"/>
+    <path d="M0 80h78v6H0Z" fill="#8c8c8b"/>
   </g>
   <path d="m79 80 133 41 44-68-132-40Z" fill="url(#hot)"/>
   <path d="m79 80 133 41 44-68-132-40Z" fill="url(#shingles)" transform="translate(0 0)"/>
@@ -180,12 +180,12 @@
   <path d="m212 121 44-68 44 35v9l-44-33-44 66Z" fill="#f06924"/>
   <path d="m212 117 44-68 44 35-1 6-43-34-44 66Z" fill="#ffe0ad"/>
   <path d="m123 13 133 40" stroke="#ffc15c" stroke-width="5" stroke-linecap="round"/>
-  <path d="M172 46V12l20 6v34Z" fill="#f9faff"/><path d="M192 18l12-6v32l-12 8Z" fill="#aac9ee"/><path d="m168 10 15-7 24 8-15 9Z" fill="#31538f"/>
-  <path d="m123 102 23-29 29 45v7l-52-15Z" fill="#f9fcff"/>
+  <path d="M172 46V12l20 6v34Z" fill="#f7f7f6"/><path d="M192 18l12-6v32l-12 8Z" fill="#c8c8c7"/><path d="m168 10 15-7 24 8-15 9Z" fill="#5e5e5d"/>
+  <path d="m123 102 23-29 29 45v7l-52-15Z" fill="#f7f7f6"/>
   <path d="m116 106 30-40 33 54-5 3-28-45-26 34Z" fill="#335ea9"/>
   <path d="m116 106 30-40 29-13-30 40Z" fill="#639bf9"/>
-  <path d="m146 66 29-13 30 49-26 18Z" fill="#20468f"/>
-  <path d="m124 172 40 12-12 6-41-12Z" fill="#fff"/><path d="m111 178 41 12v5l-41-12Z" fill="#9fb9de"/>
+  <path d="m146 66 29-13 30 49-26 18Z" fill="#484847"/>
+  <path d="m124 172 40 12-12 6-41-12Z" fill="#fff"/><path d="m111 178 41 12v5l-41-12Z" fill="#bbbbba"/>
   ${use('tree', 259, 202, 0.87)}${use('tree', 281, 187, 1.22)}${use('tree', 60, 174, 0.71)}
   ${[74, 88, 98, 188, 202, 216, 236].map((x, i) => dot(x, 155 + x * 0.235, i % 3 === 0 ? 12 : 9, 'url(#hedge)')).join('')}
  </g>
@@ -209,7 +209,7 @@
           `<path class="stream" style="--delay:${i * 210}ms" d="${link}" fill="none" stroke="${i % 2 ? '#ff983c' : '#85e7ff'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 45"/>` +
           animate(
             panel(15, cy - 35, 202, 70, 16) +
-              box(26, cy - 23, 46, 46, 12, i % 2 ? '#ffead5' : '#dbeaff') +
+              box(26, cy - 23, 46, 46, 12, i % 2 ? '#ffead5' : '#e8e8e7') +
               ico(icons[i], 36, cy - 13, 26, i % 2 ? '#e56113' : '#2757d9') +
               txt(83, cy + 7, rows[i], 19),
             i * 64,
@@ -220,7 +220,7 @@
         panel(333, 137, 324, 284, 26) +
           ico('database', 356, 234, 27, '#2963e6') +
           txt(394, 256, 'Your CRM', 22) +
-          path('M355 271h280', 'none', '#cfddf4', 1.5) +
+          path('M355 271h280', 'none', '#dddddc', 1.5) +
           txt(358, 305, '128 Maple St', 27) +
           txt(358, 338, 'Seller inquiry', 21, slate, 'start', false) +
           chip(356, 358, 'Lead added', 167),
@@ -241,27 +241,27 @@
       at(
         38,
         24,
-        box(0, 7, 336, 422, 50, '#061025') +
-          box(0, 0, 336, 417, 50, '#6485b2', '#96b4e4') +
-          box(4, 4, 328, 410, 47, '#07132e') +
+        box(0, 7, 336, 422, 50, '#121211') +
+          box(0, 0, 336, 417, 50, '#888887', '#b9b9b8') +
+          box(4, 4, 328, 410, 47, '#161615') +
           box(13, 13, 310, 392, 39, 'url(#paper)') +
-          box(119, 21, 97, 20, 13, '#081430') +
+          box(119, 21, 97, 20, 13, '#171716') +
           portrait(72, 85, 0, 28) +
           txt(119, 93, 'Seller', 23, titleColor) +
-          path('M32 126h272', 'none', '#ccdaed', 1.5) +
-          box(32, 145, 267, 92, 16, '#dbe8ff') +
+          path('M32 126h272', 'none', '#d8d8d7', 1.5) +
+          box(32, 145, 267, 92, 16, '#e8e8e7') +
           txt(48, 181, 'I’d like to sell my house', 21) +
           txt(48, 210, 'on Maple St.', 21) +
-          box(114, 383, 107, 6, 3, '#7187ab'),
+          box(114, 383, 107, 6, 3, '#8b8b8a'),
       ) +
       animate(
         at(
           204,
           280,
-          box(0, 8, 449, 189, 26, '#0814334d') +
+          box(0, 8, 449, 189, 26, '#1818174d') +
             box(0, 0, 449, 189, 26, 'url(#sky)') +
             path('M401 177Q425 201 454 196Q440 189 442 161Z', '#2851dc') +
-            txt(24, 37, 'Automatic SMS', 19, '#edf7ff') +
+            txt(24, 37, 'Automatic SMS', 19, '#f1f1f0') +
             ['We just received your inquiry.', 'One of our representatives', 'will be in touch soon.']
               .map((line, i) => txt(24, 78 + i * 35, line, 26, 'white', 'start', false))
               .join(''),
@@ -301,7 +301,7 @@
       animate(
         panel(267, 60, 393, 399) +
           txt(294, 108, '128 Maple St', 27) +
-          path('M294 127h338', 'none', '#cedbf1', 2),
+          path('M294 127h338', 'none', '#dbdbda', 2),
         100,
       ) +
       repeat(4, (i) =>
@@ -330,18 +330,18 @@
       animate(
         panel(25, 54, 630, 415, 28) +
           `<clipPath id="streetmap"><rect x="35" y="64" width="610" height="395" rx="23"/></clipPath><g clip-path="url(#streetmap)">` +
-          box(35, 64, 610, 395, 20, '#d6e3f5') +
+          box(35, 64, 610, 395, 20, '#e1e1e0') +
           path('M123 9 280 90 196 248 90 201Z M413 370 589 351 605 475 459 484Z', '#b0dfcf') +
-          path('M-35 406Q144 403 211 445T499 470T711 387', 'none', '#99ceff', 34) +
+          path('M-35 406Q144 403 211 445T499 470T711 387', 'none', '#c8c8c7', 34) +
           repeat(125, (i) =>
             at(
               37 + ((i * 91) % 617),
               30 + ((i * i * 19 + 17 * i) % 425),
-              box(0, 0, 22 + (i % 15), 13, 3, '#b9cee7'),
+              box(0, 0, 22 + (i % 15), 13, 3, '#cccccb'),
               '1',
             ),
           ) +
-          roads.map((d) => path(d, 'none', '#bbcde8', 22)).join('') +
+          roads.map((d) => path(d, 'none', '#cdcdcc', 22)).join('') +
           roads.map((d) => path(d, 'none', '#fff', 18)).join('') +
           [
             leaf(103, 115),
@@ -351,7 +351,7 @@
             leaf(575, 414),
             leaf(562, 386, 2),
           ].join('') +
-          '<circle cx="341" cy="259" r="164" fill="#4172f511" stroke="#4379fa" stroke-dasharray="6 7" stroke-width="2"/>' +
+          '<circle cx="341" cy="259" r="164" fill="#98989711" stroke="#4379fa" stroke-dasharray="6 7" stroke-width="2"/>' +
           repeat(
             3,
             (i) =>
@@ -362,7 +362,7 @@
       ) +
       animate(
         use('villa', 257, 169, 0.47) +
-          box(245, 292, 190, 45, 20, '#142a56') +
+          box(245, 292, 190, 45, 20, '#2b2b2a') +
           txt(340, 322, '128 Maple St', 22, white, 'middle'),
         100,
         'pop',
@@ -403,16 +403,16 @@
           132,
           24,
           panel(0, 0, 418, 450, 23) +
-            box(24, 26, 55, 56, 12, '#e2ecff') +
+            box(24, 26, 55, 56, 12, '#ececeb') +
             ico('deal', 35, 36, 34, '#275adb') +
             txt(95, 62, 'Purchase agreement', 26) +
-            path('M27 103h362', 'none', '#bfcfe7', 2) +
+            path('M27 103h362', 'none', '#cfcfce', 2) +
             txt(29, 147, '128 Maple St', 25) +
             txt(29, 194, 'Offer amount', 19, slate, 'start', false) +
             txt(27, 245, '$170,000', 47) +
-            box(30, 272, 334, 8, 4, '#ccd9ed') +
-            box(30, 293, 231, 8, 4, '#ccd9ed') +
-            path('M30 388h357', 'none', '#829ac4', 2) +
+            box(30, 272, 334, 8, 4, '#d8d8d7') +
+            box(30, 293, 231, 8, 4, '#d8d8d7') +
+            path('M30 388h357', 'none', '#a0a09f', 2) +
             txt(30, 420, 'Seller signature', 18, slate),
         ),
         20,
@@ -428,7 +428,7 @@
       ) +
       animate(
         ico('plane', 44, 208, 44, white) +
-          `<path d="M24 276Q77 288 105 258" fill="none" stroke="#8cbfee" stroke-width="3" stroke-dasharray="6 7"/>`,
+          `<path d="M24 276Q77 288 105 258" fill="none" stroke="#b9b9b8" stroke-width="3" stroke-dasharray="6 7"/>`,
         45,
         'send',
       ) +
@@ -439,7 +439,7 @@
           426,
           box(0, 0, 169, 57, 16, 'url(#hot)') +
             ico('check', 15, 13, 30, white) +
-            txt(55, 37, 'Signed', 25, '#0b2045'),
+            txt(55, 37, 'Signed', 25, '#212120'),
         ),
         1040,
         'pop',
@@ -450,7 +450,7 @@
     return (
       animate(
         panel(27, 67, 292, 375) +
-          box(40, 81, 266, 201, 15, '#d6e8ff') +
+          box(40, 81, 266, 201, 15, '#e6e6e5') +
           use('villa', 47, 83, 0.7) +
           txt(54, 330, '128 Maple St', 27) +
           txt(54, 364, 'Buyer listing', 20, slate, 'start', false) +
@@ -508,12 +508,12 @@
   const red = '#f85564',
     wine = '#b72d48',
     blush = '#ffe3e6',
-    ash = '#58637c',
-    dark = '#27314a';
+    ash = '#686867',
+    dark = '#2e2e2d';
   const turn = (angle, x, y, body) =>
     '<g transform="rotate(' + angle + ' ' + x + ' ' + y + ')">' + body + '</g>';
   const paper = (x, y, w, h, r = 22) =>
-    box(x, y + 10, w, h, r, '#050b253f') + box(x, y, w, h, r, 'url(#mist)', '#f8f9ff');
+    box(x, y + 10, w, h, r, '#1111103f') + box(x, y, w, h, r, 'url(#mist)', '#f6f6f5');
   const warn = (x, y, r = 19, id = 'alert') =>
     dot(x, y, r, red) + ico(id, x - r * 0.64, y - r * 0.64, 1.28 * r, 'white');
   const ribbon = (x, y, w, label, id = 'time') =>
@@ -522,7 +522,7 @@
     list.map((s, i) => txt(x, y + i * leading, s, size, color)).join('');
   const ghost = (x, y, scale) => '<g class="muted">' + use('villa', x, y, scale) + '</g>';
   const extraDefs =
-    '<defs><linearGradient id="mist" x1=".1" x2=".25" y2="1"><stop stop-color="#fffdfd"/><stop offset="1" stop-color="#d6dbea"/></linearGradient><linearGradient id="case" x1="0" x2=".85" y2="1"><stop stop-color="#a5b7d6"/><stop offset=".53" stop-color="#36415d"/><stop offset=".58" stop-color="#74849f"/><stop offset="1" stop-color="#4b5369"/></linearGradient></defs>';
+    '<defs><linearGradient id="mist" x1=".1" x2=".25" y2="1"><stop stop-color="#fffdfd"/><stop offset="1" stop-color="#dcdcdb"/></linearGradient><linearGradient id="case" x1="0" x2=".85" y2="1"><stop stop-color="#babab9"/><stop offset=".53" stop-color="#3c3c3b"/><stop offset=".58" stop-color="#878786"/><stop offset="1" stop-color="#4a4a49"/></linearGradient></defs>';
   function clutter() {
     // Loose, independently animated notifications surround a phone with no unified record.
     const notice = (x, y, angle, i, id, a, b, n) =>
@@ -553,15 +553,15 @@
           -7,
           335,
           250,
-          box(206, 45, 262, 411, 42, '#11182a') +
+          box(206, 45, 262, 411, 42, '#181817') +
             box(206, 37, 262, 410, 42, 'url(#case)') +
-            box(210, 41, 254, 402, 38, '#141c31') +
-            box(219, 51, 236, 382, 31, '#c7cddd') +
-            box(295, 62, 81, 18, 9, '#151d2d') +
+            box(210, 41, 254, 402, 38, '#1c1c1b') +
+            box(219, 51, 236, 382, 31, '#cececd') +
+            box(295, 62, 81, 18, 9, '#1b1b1a') +
             ghost(231, 102, 0.58) +
             txt(338, 295, '128 Maple St', 24, dark, 'middle') +
-            repeat(3, (i) => box(266, 317 + 22 * i, 142 - i * 13, 9, 4, '#919db4')) +
-            box(290, 412, 89, 7, 4, '#6c788d'),
+            repeat(3, (i) => box(266, 317 + 22 * i, 142 - i * 13, 9, 4, '#9f9f9e')) +
+            box(290, 412, 89, 7, 4, '#7a7a79'),
         ),
         0,
         'lift',
@@ -575,11 +575,11 @@
   }
   function waiting() {
     const clock =
-      dot(283, 228, 176, '#101a34') +
+      dot(283, 228, 176, '#1c1c1b') +
       dot(283, 220, 176, 'url(#case)') +
       dot(283, 220, 166, 'url(#mist)') +
       repeat(60, (i) =>
-        turn(i * 6, 283, 220, box(281, 66, 4, i % 5 === 0 ? 19 : 8, 2, i % 5 === 0 ? '#384965' : '#a6b1c4')),
+        turn(i * 6, 283, 220, box(281, 66, 4, i % 5 === 0 ? 19 : 8, 2, i % 5 === 0 ? '#40403f' : '#b1b1b0')),
       ) +
       '<g class="minutes">' +
       box(276, 104, 14, 121, 7, dark) +
@@ -637,12 +637,12 @@
           250,
           paper(280, 49, 369, 403) +
             txt(309, 103, 'Call notes', 31, dark) +
-            path('M309 125h306', 'none', '#c0c9d5', 2) +
+            path('M309 125h306', 'none', '#c6c6c5', 2) +
             ['Urgency', 'Motivation', 'Asking price', 'Condition']
               .map((v, i) =>
                 animate(
                   txt(309, 175 + i * 76, v, 23, ash) +
-                    path('M309 ' + (197 + i * 76) + 'h210', 'none', '#adb8cb', 2) +
+                    path('M309 ' + (197 + i * 76) + 'h210', 'none', '#b8b8b7', 2) +
                     warn(595, 175 + i * 76, 19, 'undone'),
                   220 + 145 * i,
                   'pop',
@@ -663,12 +663,12 @@
           x + w / 2,
           y + 100,
           paper(x, y, w, 213, 18) +
-            box(x + 10, y + 10, w - 20, 43, 11, '#c9d0df') +
-            repeat(3, (j) => dot(x + 29 + j * 18, y + 31, 5.5, j ? '#8a99b4' : '#eb6770')) +
+            box(x + 10, y + 10, w - 20, 43, 11, '#d0d0cf') +
+            repeat(3, (j) => dot(x + 29 + j * 18, y + 31, 5.5, j ? '#9c9c9b' : '#eb6770')) +
             txt(x + 92, y + 39, heading, 22, dark) +
             ghost(x + 18, y + 75, 0.38) +
             (i === 0
-              ? box(x + 170, y + 95, 120, 12, 6, '#bec6d2') + box(x + 170, y + 128, 85, 10, 5, '#cbd2da')
+              ? box(x + 170, y + 95, 120, 12, 6, '#c4c4c3') + box(x + 170, y + 128, 85, 10, 5, '#cececd')
               : txt(x + (i === 1 ? 187 : 166), y + 118, total, 27, dark) +
                 txt(x + (i === 1 ? 193 : 166), y + 155, 'List price', 22, ash, 'start', false)),
         ),
@@ -685,12 +685,12 @@
           500,
           345,
           paper(375, 293, 274, 169) +
-            box(394, 313, 235, 58, 12, '#2f3850') +
+            box(394, 313, 235, 58, 12, '#343433') +
             txt(607, 353, '$  ? ? ?', 33, '#ffb9c0', 'end') +
             repeat(
               5,
               (j) =>
-                box(394 + j * 48, 389, 41, 48, 9, j === 4 ? red : '#bac5d6') +
+                box(394 + j * 48, 389, 41, 48, 9, j === 4 ? red : '#c4c4c3') +
                 txt(414 + j * 48, 422, ['+', '−', '×', '÷', '='][j], 28, j === 4 ? white : dark, 'middle'),
             ),
         ),
@@ -707,13 +707,13 @@
           309,
           251,
           paper(103, 38, 419, 422, 23) +
-            box(126, 64, 51, 51, 14, '#e1e4f1') +
+            box(126, 64, 51, 51, 14, '#e4e4e3') +
             ico('file', 136, 75, 30, ash) +
             txt(189, 99, 'Offer', 30, dark) +
-            path('M129 136H496', 'none', '#b8c1d3', 2) +
+            path('M129 136H496', 'none', '#c2c2c1', 2) +
             txt(129, 181, '128 Maple St', 25, dark) +
-            repeat(3, (i) => box(130, 215 + 26 * i, 300 - i * 35, 10, 5, '#b4bfd0')) +
-            box(131, 335, 141, 49, 9, '#c2c9d6') +
+            repeat(3, (i) => box(130, 215 + 26 * i, 300 - i * 35, 10, 5, '#bebebd')) +
+            box(131, 335, 141, 49, 9, '#c8c8c7') +
             txt(201, 368, 'Unsigned', 22, ash, 'middle') +
             path('M130 394H390', 'none', ash, 2),
         ),
@@ -749,7 +749,7 @@
     return (
       animate(
         paper(26, 64, 288, 359) +
-          box(40, 79, 260, 182, 15, '#c4cddd') +
+          box(40, 79, 260, 182, 15, '#cccccb') +
           ghost(58, 88, 0.62) +
           txt(50, 309, '128 Maple St', 26, dark) +
           ribbon(48, 343, 235, '1 day left'),
@@ -762,7 +762,7 @@
             y +
             ' 399 ' +
             y +
-            '" stroke="#a9adbd" opacity=".7" stroke-dasharray="6 14" stroke-width="3" fill="none"/>' +
+            '" stroke="#afafae" opacity=".7" stroke-dasharray="6 14" stroke-width="3" fill="none"/>' +
             animate(
               turn(
                 [4, -3, 4][i],
@@ -791,7 +791,7 @@
     const scene =
       paper(77, 42, 451, 309) +
       txt(109, 97, label, 32, dark) +
-      path('M108 120H490', 'none', '#c2cbdc', 2) +
+      path('M108 120H490', 'none', '#cbcbca', 2) +
       bits
         .map((v, i) =>
           animate(
@@ -811,7 +811,7 @@
     );
     const result = animate(
       panel(175, 299, 425, 179, 25) +
-        box(201, 326, 61, 61, 19, won ? '#deebff' : blush) +
+        box(201, 326, 61, 61, 19, won ? '#eaeae9' : blush) +
         ico('bank', 214, 339, 35, won ? '#3062d3' : wine) +
         txt(279, 365, 'Assignment fee', 29, dark) +
         txt(207, 447, won ? '+$15,000' : '$0', 64, color) +
@@ -827,7 +827,7 @@
             at(
               531 + Math.cos(a) * r,
               170 + Math.sin(a) * r,
-              turn(i * 31, 0, 0, box(-4, -7, 8, 14, 2, [orange, '#69efc6', '#80baff', white][i % 4])),
+              turn(i * 31, 0, 0, box(-4, -7, 8, 14, 2, [orange, '#69efc6', '#bcbcbb', white][i % 4])),
             ),
             620 + 23 * i,
             'burst',
@@ -860,10 +860,10 @@
 :host {
  display:block;position:relative;isolation:isolate;background:transparent;min-width:0;--top:var(--deal-top,0px);--v:calc(100svh - var(--top));
  --accent:var(--deal-accent,#ff974b);--h:var(--deal-heading,Manrope,Inter,Arial,sans-serif);--b:var(--deal-body,Inter,Arial,sans-serif);
- color:#f8fbff;font:400 16px/1.5 var(--b)
+ color:#f6f6f5;font:400 16px/1.5 var(--b)
 }
 *{box-sizing:border-box}button{appearance:none;cursor:pointer;padding:0;border:0;background:none;touch-action:manipulation;color:inherit;font:inherit}
-button:focus-visible{outline:3px solid #8bcaff;outline-offset:4px;border-radius:6px}
+button:focus-visible{outline:3px solid #c1c1c0;outline-offset:4px;border-radius:6px}
 button:disabled{opacity:.32;cursor:default}svg{display:block;overflow:visible;flex-shrink:0}
 .heavy{font-family:var(--h);font-weight:700;letter-spacing:-.026em}.normal{font-family:var(--b);font-weight:400;letter-spacing:-.012em}
 .sr{position:absolute;top:0;left:0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -874,13 +874,13 @@ button:disabled{opacity:.32;cursor:default}svg{display:block;overflow:visible;fl
 h2,h3,h4,p{margin:0}h2{font:700 clamp(36px,min(4.15vw,6.5svh),69px)/1.08 var(--h);letter-spacing:-.057em;text-wrap:balance}
 h2 span{color:var(--accent)}
 .track{margin:0 auto;width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;--r:40px}
-.rail{position:absolute;top:calc(var(--r)/2);left:calc(100% / 14);right:calc(100% / 14);height:2px;background:#8cabd24d;isolation:isolate}
+.rail{position:absolute;top:calc(var(--r)/2);left:calc(100% / 14);right:calc(100% / 14);height:2px;background:#ababaa4d;isolation:isolate}
 .progress{display:block;height:100%;background:linear-gradient(90deg,#f97826,#ffac56);transform-origin:left;transform:scaleX(0)}
-.step{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 clamp(13px,1.06vw,16px)/1.25 var(--h);color:#abbfdf;position:relative;transition:color .24s;letter-spacing:-.012em}
-.node{display:grid;place-items:center;width:var(--r);height:var(--r);border-radius:50%;background:#102547;border:1px solid #39537b;color:#afc4e9;transition:color .25s,background .25s,box-shadow .35s,border-color .35s}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 clamp(13px,1.06vw,16px)/1.25 var(--h);color:#c1c1c0;position:relative;transition:color .24s;letter-spacing:-.012em}
+.node{display:grid;place-items:center;width:var(--r);height:var(--r);border-radius:50%;background:#242423;border:1px solid #4a4a49;color:#c8c8c7;transition:color .25s,background .25s,box-shadow .35s,border-color .35s}
 .step:hover .node{color:white;border-color:var(--accent)}
-.step.past .node{background:#1c3257;border-color:#ea8d43;color:#ffae68}
-.step[aria-current=step]{color:#ffae6d}.step[aria-current=step] .node{color:#10203a;background:linear-gradient(140deg,#ffbf72,#ff7616);border-color:#ffa751;box-shadow:0 0 0 6px #ff822120,0 4px 26px #ff812333}
+.step.past .node{background:#2f2f2e;border-color:#ea8d43;color:#ffae68}
+.step[aria-current=step]{color:#ffae6d}.step[aria-current=step] .node{color:#1e1e1d;background:linear-gradient(140deg,#ffbf72,#ff7616);border-color:#ffa751;box-shadow:0 0 0 6px #ff822120,0 4px 26px #ff812333}
 .comparison{display:grid;grid-template-columns:1fr 50px 1fr;min-height:0;position:relative;padding-top:clamp(0px,.7svh,10px)}
 .lane{display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:center;justify-items:center;min-width:0;min-height:0;gap:clamp(6px,1.25svh,20px);position:relative;text-align:center}
 .lane h3{display:flex;align-items:center;justify-content:center;gap:9px;font:700 clamp(19px,min(1.7vw,3.1svh),28px)/1.2 var(--h);letter-spacing:-.04em}
@@ -890,30 +890,30 @@ h2 span{color:var(--accent)}
 .good .signal{background:#43e2b1;color:#092b2d;box-shadow:0 0 25px #43e2b132}
 .bad h3{color:#ff939c}.good h3{color:#69f0c5}
 .divider{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;margin:6px 0 0}
-.divider:before,.divider:after{content:"";width:1px;background:linear-gradient(transparent,#a0b5d377);flex:1}
+.divider:before,.divider:after{content:"";width:1px;background:linear-gradient(transparent,#b6b6b577);flex:1}
 .divider:after{transform:rotate(180deg)}
-.divider b{display:grid;place-items:center;height:43px;width:43px;border-radius:50%;color:#d4e1f8;font:700 14px var(--h);border:1px solid #8faed755;box-shadow:inset 0 1px 2px #ffffff0a;background:#15294d}
+.divider b{display:grid;place-items:center;height:43px;width:43px;border-radius:50%;color:#e1e1e0;font:700 14px var(--h);border:1px solid #afafae55;box-shadow:inset 0 1px 2px #ffffff0a;background:#282827}
 .art{position:relative;width:98%;height:100%;min-width:0;min-height:0;isolation:isolate}
 .art:before{content:"";position:absolute;inset:-5% -1%;background:radial-gradient(ellipse closest-side,var(--glow) 2%,transparent);pointer-events:none}
-.bad{--glow:#af4d652e}.good{--glow:#2c79e04a}
+.bad{--glow:#af4d652e}.good{--glow:#8383824a}
 .art>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .drawing{transform-box:view-box;transform-origin:center}
 .muted{filter:saturate(.3)}
 .notes{width:100%;min-height:calc(1.22 * var(--size) + 3.14 * var(--small) + 9px);--size:clamp(20px,min(2.04vw,3.1svh),33px);--small:clamp(15px,min(1.21vw,2.04svh),19px);padding:0 2%}
 .notes h4{font:700 var(--size)/1.22 var(--h);letter-spacing:-.038em;text-wrap:balance}
-.notes p{font-size:var(--small);line-height:1.5;letter-spacing:-.012em;color:#c8d5eb;max-width:32em;margin:8px auto 0;text-wrap:pretty}
-.bar{position:relative;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;border-top:1px solid #96b8e035;padding-top:clamp(12px,2.2svh,24px);font-size:14px;color:#c3d4ec}
+.notes p{font-size:var(--small);line-height:1.5;letter-spacing:-.012em;color:#d5d5d4;max-width:32em;margin:8px auto 0;text-wrap:pretty}
+.bar{position:relative;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;border-top:1px solid #b7b7b635;padding-top:clamp(12px,2.2svh,24px);font-size:14px;color:#d3d3d2}
 .tools,.advance,.hint,.illustrative,.play,.skip,.name{display:flex;align-items:center;gap:10px}
 .advance{justify-content:flex-end}
-.play{height:44px;gap:7px;justify-content:center;min-width:116px;padding:0 17px;background:#f7faff;color:#0a1b3b;border-radius:26px;font:700 15px var(--h);transition:background .2s}
+.play{height:44px;gap:7px;justify-content:center;min-width:116px;padding:0 17px;background:#f6f6f5;color:#1c1c1b;border-radius:26px;font:700 15px var(--h);transition:background .2s}
 .play:hover{background:#ffaf6e}
 .hint{margin-left:10px}
-.skip{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8aa8d2;padding:9px 11px;color:#d6e6ff;white-space:nowrap}
+.skip{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ababaa;padding:9px 11px;color:#e6e6e5;white-space:nowrap}
 .skip:hover{color:white;text-decoration-color:white}
-.arrow{border:1px solid #91b8e665;display:grid;place-items:center;border-radius:50%;width:42px;height:42px;color:white}
+.arrow{border:1px solid #b8b8b765;display:grid;place-items:center;border-radius:50%;width:42px;height:42px;color:white}
 .arrow:not(:disabled):hover{background:#ffffff1b;border-color:#f8b37c}
 .illustrative{gap:6px;justify-content:center;text-align:center}
-.illustrative svg{color:#99bff0}
+.illustrative svg{color:#c1c1c0}
 .scroll{animation:scroll 1.8s ease-in-out infinite}
 .name,.shortnote{display:none}
 .scatter,.burst{animation:scatter .6s var(--delay) cubic-bezier(.18,.8,.15,1.15) both;transform-origin:center;transform-box:fill-box}
@@ -942,17 +942,17 @@ h2 span{color:var(--accent)}
  .head h2{font-size:clamp(26px,min(8vw,4.6svh),41px)}
  h2 span{display:block}.track{--r:36px}.label{display:none}.node svg{width:19px;height:19px}
  .comparison{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 15px 1fr;gap:1.1svh;padding-top:0}
- .divider{flex-direction:row;margin:0;gap:7px}.divider:before,.divider:after{width:auto;height:1px;background:linear-gradient(90deg,transparent,#a0b5d37d)}.divider b{font-size:10px;height:25px;width:25px}
+ .divider{flex-direction:row;margin:0;gap:7px}.divider:before,.divider:after{width:auto;height:1px;background:linear-gradient(90deg,transparent,#b6b6b57d)}.divider b{font-size:10px;height:25px;width:25px}
  .lane{gap:3px;grid-template-rows:auto minmax(0,1fr) auto}
  .lane h3{font-size:clamp(15px,2.05svh,21px);gap:6px}.art{width:100%}
  .notes{--size:clamp(17px,2.35svh,24px);--small:clamp(13px,1.75svh,16px);min-height:0}
  .notes h4{min-height:0}.notes p{display:none}
  .name{display:flex;justify-content:center;color:#ffb579;text-transform:uppercase;letter-spacing:.09em;font:700 12px var(--h);gap:7px;margin-top:12px}
- .name i{font-style:normal;color:#acc4e6}
+ .name i{font-style:normal;color:#c5c5c4}
  .bar{display:flex;justify-content:space-between;padding-top:1.35svh;gap:3px;font-size:13px}
  .play{height:39px;min-width:90px;padding:0 10px;font-size:14px;gap:4px}.play svg{width:17px}
  .advance{gap:5px}.skip{font-size:13px;padding:7px 4px}.arrow{height:34px;width:34px}.arrow svg{width:17px}
- .illustrative{font-size:12px}.longnote,.illustrative svg{display:none}.shortnote{display:block}.shortnote small{display:block;font-size:11px;line-height:1.15;color:#a6c0e2}
+ .illustrative{font-size:12px}.longnote,.illustrative svg{display:none}.shortnote{display:block}.shortnote small{display:block;font-size:11px;line-height:1.15;color:#c0c0bf}
 }
 @media(max-width:760px) and (min-height:530px) and (max-height:710px) {
  .head h2{font-size:clamp(17px,5.25vw,27px)}h2 span{display:inline}.track{--r:31px}.name{margin-top:7px;font-size:11px}
@@ -974,16 +974,16 @@ h2 span{color:var(--accent)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hours{transform:rotate(120deg)}}
 .enlarge{display:none}
-.details{width:min(92vw,540px);color:white;border:1px solid #526b91;border-radius:24px;background:linear-gradient(140deg,#17284a,#0e224b);padding:18px 18px 24px;max-height:92svh;overscroll-behavior:contain;box-shadow:0 20px 60px #0005}
-.details::backdrop{background:#050f25e6}
+.details{width:min(92vw,540px);color:white;border:1px solid #6f6f6e;border-radius:24px;background:linear-gradient(140deg,#282827,#242423);padding:18px 18px 24px;max-height:92svh;overscroll-behavior:contain;box-shadow:0 20px 60px #0005}
+.details::backdrop{background:#111110e6}
 .detail-top{display:flex;align-items:center;justify-content:space-between;font:700 17px var(--h);letter-spacing:-.03em}
-.dismiss,.enlarge span{display:grid;place-items:center;border:1px solid #92afd666;border-radius:50%;width:36px;height:36px;background:#152a51}
+.dismiss,.enlarge span{display:grid;place-items:center;border:1px solid #b0b0af66;border-radius:50%;width:36px;height:36px;background:#2a2a29}
 .detail-visual{width:100%;margin:10px auto 18px;max-height:49svh}
 .details h3{font:700 24px/1.16 var(--h);letter-spacing:-.04em;margin:0 0 10px}
-.description{color:#dae4f8;font:400 16px/1.47 var(--b)}
+.description{color:#e4e4e3;font:400 16px/1.47 var(--b)}
 @media(max-width:960px),(max-height:670px){
  .enlarge{display:flex;position:absolute;align-items:flex-end;justify-content:flex-end;inset:0;width:100%;height:100%;cursor:zoom-in;padding:0 2px 0 0}
- .enlarge span{width:30px;height:30px;color:#d2e7ff;background:#122443f5;border-color:#8eafe361}
+ .enlarge span{width:30px;height:30px;color:#e4e4e3;background:#232322f5;border-color:#b5b5b461}
  .enlarge:hover span{color:white;border-color:var(--accent)}
 }
 @media(max-height:529px) and (min-width:761px){
@@ -1017,7 +1017,7 @@ h2 span{color:var(--accent)}
  <section class="run" aria-label="One illustrative property deal, with and without Pro Agent VA">
   <div class="pin"><div class="wrap">
     <div class="head">
-      <h2>Same lead. <span>Two different outcomes.</span></h2>
+      <h2>The gap between <span>lead and close.</span></h2>
       <div class="name"></div>
     </div>
     <nav class="track" aria-label="Compare deal stages">

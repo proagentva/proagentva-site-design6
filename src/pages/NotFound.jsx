@@ -6,9 +6,9 @@ export default function NotFound() {
   usePageMeta({ title: "Page not found | Pro Agent VA Services", description: "This page doesn't exist.", path: "/404" });
   return (
     <PageShell>
-      <section className="bg-deep grid min-h-[80vh] place-items-center pt-24">
+      <section className="bg-deep grid min-h-[80vh] place-items-center pt-32">
         <div className="wrap text-center">
-          <p className="text-[90px] font-extrabold leading-none text-gradient">404</p>
+          <p className="text-[90px] font-extrabold leading-none text-brand-orange">404</p>
           <h1 className="mt-4 text-[34px]">This page doesn't exist.</h1>
           <p className="mt-3 text-soft">It may have moved. Try one of these instead.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

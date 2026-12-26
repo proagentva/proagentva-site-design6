@@ -1,71 +1,39 @@
-import { Clock3, FileLock2, Headphones, KeyRound, Play } from "lucide-react";
+import { LockKeyhole } from "lucide-react";
 import SectionHead from "../site/SectionHead";
 import Reveal from "../site/Reveal";
-import { Ph, PhBlock } from "../site/Ph";
+import { SECURITY, TEAM } from "@/content/proof";
 import saif from "@/assets/team/saif-headshot.webp";
 
-const QA = [
-  ["Hired and tested", "Every team member passes a skills and English test before training."],
-  ["Trained on real estate", "Scripts, objections and tools for your exact business — before they touch a lead."],
-  ["Calls reviewed weekly", "Recorded calls are scored against your script, every week."],
-  ["Reported to you", "A weekly report with the numbers, and one person accountable for them."],
-];
-const TRUST = [
-  { Icon: FileLock2, t: "NDA for every team member" },
-  { Icon: KeyRound, t: "Access only to what the work needs" },
-  { Icon: Clock3, t: "Works your U.S. business hours" },
-  { Icon: Headphones, t: "Every call recorded and reviewed" },
-];
-
-export default function TeamTrust() {
+export default function TeamTrust({ title = "Know who's running your operation." }) {
   return (
-    <section className="bg-light py-24">
+    <section className="bg-mist py-20 sm:py-24">
       <div className="wrap">
-        <SectionHead kicker="The team" title="Real people you can meet — and hold accountable." />
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-          <Reveal className="card grid overflow-hidden p-0 sm:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative min-h-[300px]" style={{ background: "linear-gradient(160deg,#0F1D4A,#1E3A8A)" }}>
-              <img src={saif} alt="Saif Shah, founder of Pro Agent VA Services" className="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
-              <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/80 to-transparent p-5 text-white">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-orange"><Play className="ml-0.5 h-5 w-5 fill-current" /></span>
-                <span className="text-[15px] font-semibold"><span className="ph ph-dark">Founder video — 60 seconds</span></span>
-              </div>
-            </div>
+        <SectionHead title={title} />
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+          <Reveal className="card grid overflow-hidden sm:grid-cols-[0.8fr_1.2fr]">
+            <img src={saif} alt="Saif Shah" className="h-full max-h-[380px] min-h-[280px] w-full object-cover object-top sm:max-h-none" loading="lazy" />
             <div className="p-7">
-              <p className="text-[15px] font-semibold text-brand-orange">From the founder</p>
-              <p className="mt-3 text-[20px] font-bold leading-snug text-navy-900"><Ph>A short, personal note from Saif on why ProAgent VA exists and what clients can count on.</Ph></p>
-              <p className="mt-5 text-[16px] font-semibold text-navy-900">Saif Shah <span className="block font-normal text-body-muted">Founder & CEO</span></p>
+              <blockquote className="text-[20px] leading-relaxed text-coal-900">“Having worked across 13+ real estate companies, I saw the same gap everywhere — teams still running the old way while AI was changing the game daily — so I built ProAgent VA to bring automation and granular data analysis into every process, because you can't fix what you can't see.”</blockquote>
+              <p className="mt-5 font-bold text-coal-900">Saif Shah<span className="block font-normal text-body-muted">Founder & CEO</span></p>
+              <a href="https://www.linkedin.com/in/saifshah24/" target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center text-coal-900">LinkedIn</a>
             </div>
           </Reveal>
-          <div className="grid grid-cols-2 gap-4">
-            {[0, 1, 2, 3].map((i) => <PhBlock key={i} label={`Team member photo, name and role`} className="min-h-[150px]" />)}
-          </div>
-        </div>
-        <div className="mt-16 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-          <Reveal>
-            <h3 className="text-[26px] text-navy-900">How we keep quality high</h3>
-            <ol className="mt-6 grid gap-4 sm:grid-cols-2">
-              {QA.map(([t, d], i) => (
-                <li key={t} className="card p-6">
-                  <span className="grid h-10 w-10 place-items-center rounded-full text-[16px] font-bold text-white" style={{ background: "linear-gradient(135deg,#2563EB,#5BB8F5)" }}>{i + 1}</span>
-                  <p className="mt-4 text-[19px] font-bold text-navy-900">{t}</p>
-                  <p className="mt-1.5 text-[16px] text-body-muted">{d}</p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-          <Reveal delay={100} className="bg-deep-alt rounded-[28px] p-8">
-            <h3 className="text-[26px]">Your data, protected</h3>
-            <ul className="mt-6 grid gap-4">
-              {TRUST.map(({ Icon, t }) => (
-                <li key={t} className="flex items-center gap-4 text-[17px]">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10"><Icon className="h-5 w-5 text-brand-amber" /></span>{t}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-[14px] text-soft"><Ph>Confirm each point before launch</Ph></p>
+          <Reveal delay={80} className="bg-deep-alt rounded-2xl p-7 sm:p-8">
+            <LockKeyhole className="h-9 w-9 text-brand-orange" aria-hidden />
+            <h3 className="mt-4 text-[26px]">Your data stays yours</h3>
+            <ul className="mt-5 grid gap-3.5">{SECURITY.map((x) => <li key={x} className="border-t border-white/15 pt-3.5 text-soft">{x}</li>)}</ul>
           </Reveal>
         </div>
+        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {TEAM.map((m) => (
+            <li key={m.name}>
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-coal-900 text-[18px] font-bold text-white" aria-hidden>{m.name.split(" ").filter((_, i, a) => i === 0 || i === a.length - 1).map((w) => w[0]).join("")}</span>
+              <p className="mt-3 text-[19px] font-bold text-coal-900">{m.name}</p>
+              <p className="text-[16px] font-semibold text-brand-rust">{m.role}</p>
+              <p className="mt-1.5 text-[17px] text-body-muted">{m.bio}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

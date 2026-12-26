@@ -1,11 +1,10 @@
-// Objection-handling FAQ. Answers marked with {ph} need Saif's real details.
+// {ph:...} marks what Saif still has to decide.
 export const FAQ = [
-  { q: "How fast can you start?", a: "Most teams are live within {ph:days to go live} of the audit call. We set up in your tools, learn your scripts and run a supervised first week." },
-  { q: "Do I have to sign a long contract?", a: "{ph:contract terms — month-to-month or minimum term}" },
-  { q: "What hours does your team cover?", a: "Your team works your U.S. business hours — {ph:time zones and hours covered}." },
-  { q: "How do you check quality?", a: "Calls are recorded and reviewed, every caller is scored weekly against your script, and you get a weekly report with the numbers. {ph:QA details to confirm}" },
-  { q: "Is my data safe?", a: "Everyone signs an NDA, access is limited to the tools the work needs, and access is removed the day an engagement ends. {ph:security details to confirm}" },
-  { q: "What if it doesn't work for us?", a: "{ph:guarantee terms — e.g. money back if agreed targets aren't hit in the first 30 days}" },
-  { q: "Which tools do you work in?", a: "Most real estate CRMs, dialers and data tools — REsimpli, Podio, smrtPhone, Mojo Dialer and more. If you use something new, we learn it at our cost." },
-  { q: "What does it cost?", a: "It depends on the tier and team size. {ph:pricing — to be finalized}" },
+  { q: "What if it doesn't work for us?", a: "You're covered by our money-back guarantee. We agree on the targets before we start, so there's no argument about what counts. {ph:final guarantee terms}" },
+  { q: "Is this just another VA company?", a: "You can still hire callers and VAs through us. The difference is that one team owns the result: we agree on the numbers, run the work and report on it." },
+  { q: "Do I have to change my tools?", a: "No. We work in the CRM, dialer and marketing tools you already use. If one is new to us, we learn it at our cost." },
+  { q: "What hours does your team work?", a: "Your business hours. We cover all U.S. time zones." },
+  { q: "Is my data safe?", a: "Your CRM and lead data always belong to you. Everyone signs a confidentiality agreement, only people assigned to your account get access, and access is removed when the work ends." },
+  { q: "How do I end the agreement?", a: "Give 14 days' written notice, unless your service agreement says something different." },
+  { q: "What does it cost?", a: "It depends on the system you choose and the size of the team. {ph:prices to be added}" },
 ];

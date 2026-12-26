@@ -7,3 +7,9 @@ export const US_PHONE = PHONES[0];
 export const EMAIL = "hello@proagentva.com";
 export const ADDRESS = "2nd Floor, Royal Business Tower, Lahore, Pakistan";
 export const CALENDLY_URL = "https://calendly.com/proagentva/30min";
+export const SOCIALS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/proagentva/" },
+  { label: "Instagram", href: "https://www.instagram.com/proagentva" },
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61572432755587" },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UCLtMaDt2ZKnwnO-tdz6ogbw" },
+];

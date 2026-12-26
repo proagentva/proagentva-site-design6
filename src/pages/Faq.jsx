@@ -8,7 +8,7 @@ export default function Faq() {
   usePageMeta({ title: "FAQ | Pro Agent VA Services", description: "Answers on contracts, hours, quality, data security, tools and pricing.", path: "/faq" });
   return (
     <PageShell>
-      <PageHero kicker="FAQ" title="Questions, answered." sub="Straight answers on contracts, hours, quality, security and price." />
+      <PageHero title="Before you ask." />
       <FaqList head={false} />
       <CtaBand />
     </PageShell>

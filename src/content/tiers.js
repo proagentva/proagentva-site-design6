@@ -1,13 +1,16 @@
 // The four tiers. Names, outcomes and inclusions are a first draft for layout —
 // Saif to confirm. Prices stay as placeholders until pricing is final.
+// `setup` = the apps we'll use in each system.
 export const TIERS = [
   {
     slug: "starter",
+    problems: ["Calls go to voicemail when you're busy", "Leads sit in texts, email and notes", "Nobody follows up after the first call"],
+    setup: [["CRM", "Yours, or REsimpli set up for you"], ["Phone", "smrtPhone or OpenPhone"], ["Follow-up", "Texts and reminders in your CRM"], ["Reporting", "Weekly report in Google Sheets"]],
     name: "Starter",
     who: "Just getting started",
     whoLong: "New investors and agents doing their first deals",
     outcome: "Never miss a lead.",
-    summary: "Every inbound call, text and form answered fast, logged in your CRM and followed up — so the leads you pay for don't go to the next buyer.",
+    summary: "Every inbound call, text and form answered fast, logged in your CRM and followed up, so the leads you pay for don't go to the next buyer.",
     includes: [
       "Inbound lead answering and call-backs",
       "Lead qualification with your script",
@@ -20,6 +23,8 @@ export const TIERS = [
   },
   {
     slug: "growth",
+    problems: ["Lead flow goes up and down every month", "Callers work without coaching or review", "You can't see which list or channel pays"],
+    setup: [["CRM", "Yours, REsimpli, Podio or GoHighLevel"], ["Dialer", "Mojo, CallTools or ReadyMode"], ["Data", "PropStream, BatchLeads or REISift"], ["Texting", "Launch Control or REI Reply"], ["Our apps", "CRM Pro and Get ARV"]],
     name: "Growth",
     who: "Doing deals, ready to scale",
     whoLong: "Wholesalers and investors closing deals every month",
@@ -38,11 +43,13 @@ export const TIERS = [
   },
   {
     slug: "full-operations",
+    problems: ["Each market runs its own way", "You manage five vendors, not one team", "You find out about problems too late"],
+    setup: [["CRM and dialer", "Your current stack, or one we build"], ["Marketing", "Google Ads, Meta Ads and Google Analytics"], ["Data", "PropStream, BatchLeads or REISift"], ["Contracts", "DocuSign or dotloop"], ["Automation", "Zapier or n8n"], ["Our apps", "CRM Pro, Get ARV and custom builds"]],
     name: "Full Operations",
     who: "Established, multi-market",
     whoLong: "Established wholesalers, multi-market home buyers and investment firms",
     outcome: "We run the back end.",
-    summary: "Acquisitions, marketing and back office handled by one team with one point of contact — plus custom tools built around how your business actually works.",
+    summary: "Acquisitions, marketing and back office handled by one team with one point of contact, plus custom tools built around how your business actually works.",
     includes: [
       "Everything in Growth",
       "Google, Meta and PPC campaigns managed",
@@ -56,6 +63,8 @@ export const TIERS = [
   },
   {
     slug: "enterprise",
+    problems: ["Teams use different processes and tools", "Hiring can't keep up with volume", "Leadership can't see one set of numbers"],
+    setup: [["Your systems", "We work inside your existing stack"], ["Integrations", "Built between the tools you keep"], ["Project tracking", "Trello, ClickUp or yours"], ["Our apps", "Custom software for your workflows"]],
     name: "Enterprise",
     who: "Brokerages and large teams",
     whoLong: "Brokerages, property managers and high-performing teams",

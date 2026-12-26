@@ -16,7 +16,7 @@ export default function App({ preloaded = {} }) {
   return (
     <>
       <ScrollToTop />
-      <Suspense fallback={<div className="min-h-screen bg-[#081029]" />}>
+      <Suspense fallback={<div className="min-h-screen bg-[#0A0A0A]" />}>
         <Routes>
           {routes.map((r) => (
             <Route key={r.path} path={r.path} element={pageFor(r.path)} />

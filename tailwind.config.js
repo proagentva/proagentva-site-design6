@@ -4,16 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#081029",
-        navy: { 900: "#0A1433", 800: "#0F1D4A", 700: "#16286A", 600: "#1E3A8A" },
-        brand: { blue: "#2563EB", sky: "#5BB8F5", orange: "#FF6A00", amber: "#FF9A3D", green: "#4ADE80" },
-        mist: { 50: "#F6F8FE", 100: "#EDF2FD", 200: "#DCE5FA" },
-        body: { DEFAULT: "#1B2547", muted: "#46527A", soft: "#C9D3F0" },
+        coal: { 950: "#0A0A0A", 900: "#141414", 800: "#1E1E1E", 700: "#2C2C2C", 600: "#444444" },
+        // `rust` is the orange for text on light backgrounds (passes contrast)
+        brand: { orange: "#FF6A2B", amber: "#FF8F57", rust: "#B53C08", green: "#4ADE80", sky: "#5BB8F5" },
+        mist: { 50: "#F7F7F6", 100: "#EFEFED", 200: "#DEDEDB" },
+        body: { DEFAULT: "#262626", muted: "#555553", soft: "#CBCBC8" },
       },
-      fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-      },
-      maxWidth: { wrap: "1200px" },
+      fontFamily: { sans: ['"Inter Variable"', "Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"] },
+      maxWidth: { wrap: "1240px" },
     },
   },
   plugins: [],
