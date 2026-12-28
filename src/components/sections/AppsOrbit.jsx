@@ -66,7 +66,7 @@ export default function AppsOrbit() {
           <div aria-hidden className="absolute inset-[26%] rounded-full bg-[radial-gradient(circle,rgba(255,106,43,.42),transparent_68%)]" />
           <div className="absolute inset-[38%] grid place-items-center rounded-full bg-white"><LogoMark className="h-[62%] w-[62%]" /></div>
           <div aria-hidden className="hidden sm:block">{ring(INNER, 0, 24, false)}{ring(OUTER, INNER, 48, true)}</div>
-          <div aria-hidden className="sm:hidden">{ring(6, INNER, 40, true, "sm")}</div>
+          <div aria-hidden className="sm:hidden">{ring(6, INNER, 35, true, "sm")}</div>
         </div>
       </div>
       <div className="wrap mt-16 sm:mt-20"><OurApps /></div>
