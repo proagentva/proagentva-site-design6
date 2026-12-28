@@ -4,7 +4,7 @@ import { ShieldCheck } from "lucide-react";
 import skyline from "@/assets/brand/skyline.webp";
 import skylineMobile from "@/assets/brand/skyline-mobile.webp";
 import LostDealsCalculator, { CALC_START } from "./LostDealsCalculator";
-import LeadWindows from "./LeadWindows";
+import LeadHouses from "./LeadHouses";
 import { STATS } from "@/content/proof";
 
 export default function HeroHome() {
@@ -29,7 +29,7 @@ export default function HeroHome() {
                 <Link to="/guarantee#terms" className="block w-fit py-1 pl-8 text-[13px] text-soft hover:text-white">Terms and conditions apply</Link>
               </div>
             </div>
-            <LeadWindows missed={v.missed} className="mt-9 hidden lg:block" />
+            <LeadHouses missed={v.missed} className="mt-9 hidden lg:block" />
           </div>
           <LostDealsCalculator v={v} setV={setV} />
         </div>

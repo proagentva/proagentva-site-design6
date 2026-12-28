@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import LeadWindows from "./LeadWindows";
+import LeadHouses from "./LeadHouses";
 import { setCalc } from "@/lib/calcStore";
 
 export const CALC_START = { leads: 80, missed: 30, close: 4, fee: 10000 };
@@ -46,7 +46,7 @@ export default function LostDealsCalculator({ v, setV }) {
           </div>
         ))}
       </div>
-      <LeadWindows missed={v.missed} className="mt-3 lg:hidden" />
+      <LeadHouses missed={v.missed} className="mt-3 lg:hidden" />
       <div className="mt-2 border-t border-white/15 pt-3" aria-live="polite" aria-atomic="true">
         <p className="text-[17px] text-soft">Each year, you could be losing</p>
         <p className="mt-1 whitespace-nowrap text-[clamp(27px,8.2vw,42px)] font-extrabold leading-none tracking-[-0.045em] text-brand-orange lg:text-[35px] xl:text-[42px]">{money}</p>
