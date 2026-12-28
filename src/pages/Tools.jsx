@@ -7,12 +7,8 @@ import CtaBand from "@/components/site/CtaBand";
 import ToolBadge from "@/components/site/ToolBadge";
 import { PhBlock } from "@/components/site/Ph";
 import usePageMeta from "@/hooks/usePageMeta";
-import { TOOLS, TOOL_CATS } from "@/content/tools";
+import { APPS, TOOLS, TOOL_CATS } from "@/content/tools";
 
-const APPS = [
-  ["CRM Pro", "Our CRM, built for real estate operations teams."],
-  ["Get ARV", "AI-powered property underwriting and after-repair value estimates."],
-];
 const BUILDS = [
   ["Internal apps", "Deal trackers, portals and dashboards your team uses every day."],
   ["Integrations", "Your CRM, dialer, data and accounting sharing the same records."],
@@ -39,11 +35,12 @@ export default function Tools() {
       </section>
       <section id="our-apps" className="bg-deep-alt py-20 sm:py-24">
         <div className="wrap">
-          <SectionHead dark title="We build the tools your operation runs on." sub="When nothing off the shelf fits, we build it." />
+          <SectionHead dark title="We build the tools your operation runs on." sub="Made by Pro Agent VA for our clients, and free to use while you work with us." />
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {APPS.map(([n, d]) => <Reveal key={n} className="glass p-4"><PhBlock label={`${n} screenshot`} className="aspect-[16/9]" /><div className="p-4"><h3 className="text-[28px]">{n}</h3><p className="mt-1 text-soft">{d}</p></div></Reveal>)}
+            {APPS.map(([n, d]) => <Reveal key={n} className="glass p-4"><PhBlock label={`${n} screenshot`} className="aspect-[16/9]" /><div className="flex items-center gap-5 p-4"><PhBlock label="Logo" className="h-[112px] w-[112px] shrink-0 !p-2" /><div><h3 className="text-[28px]">{n}</h3><p className="mt-1 text-soft">{d}</p></div></div></Reveal>)}
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">{BUILDS.map(([t, d]) => <div key={t} className="border-t-2 border-brand-orange pt-4"><h3 className="text-[22px]">{t}</h3><p className="mt-1.5 text-soft">{d}</p></div>)}</div>
+          <h3 className="mt-14 text-[30px]">Need something else? We build custom apps too.</h3>
+          <div className="mt-6 grid gap-8 md:grid-cols-3">{BUILDS.map(([t, d]) => <div key={t} className="border-t-2 border-brand-orange pt-4"><h4 className="text-[22px]">{t}</h4><p className="mt-1.5 text-soft">{d}</p></div>)}</div>
         </div>
       </section>
       <CtaBand title="Doing something by hand that software should do?" sub="Show us in a free audit. We'll tell you if it's worth building." />

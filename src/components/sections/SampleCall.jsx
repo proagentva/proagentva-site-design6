@@ -38,6 +38,7 @@ export default function SampleCall() {
           <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {CALL.moments.map((m) => <li key={m} className="border-t-2 border-brand-orange pt-2 text-[16px] leading-snug text-soft">{m}</li>)}
           </ul>
+          <p className="mt-6 border-t border-white/15 pt-5 text-soft">We only count a lead as qualified when the owner is open to selling and we know all four.</p>
           {!CALL.src && <p className="mt-6"><Ph>Add a real call recording here</Ph></p>}
           {CALL.src && <audio ref={audio} src={CALL.src} preload="none" onPlay={() => setOn(true)} onPause={() => setOn(false)} onTimeUpdate={(e) => setP(e.target.currentTime / (e.target.duration || 1))} />}
         </Reveal>

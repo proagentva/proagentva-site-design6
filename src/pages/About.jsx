@@ -13,10 +13,10 @@ const BELIEFS = [
 ];
 
 export default function About() {
-  usePageMeta({ title: "About Us | Pro Agent VA Services", description: "Seven years, 400,000+ calls and 13+ U.S. real estate companies. Meet the team behind Pro Agent VA Services.", path: "/about" });
+  usePageMeta({ title: "About Us | Pro Agent VA Services", description: "Seven years, 400,000+ calls and 16+ U.S. real estate companies. Meet the team behind Pro Agent VA Services.", path: "/about" });
   return (
     <PageShell>
-      <PageHero title="Built inside real estate operations." sub="Seven years, 400,000+ calls and 13+ U.S. real estate companies before we asked anyone to trust us with theirs." />
+      <PageHero title="Built inside real estate operations." sub="Seven years, 400,000+ calls and 16+ U.S. real estate companies before we asked anyone to trust us with theirs." />
       <section className="bg-light py-20">
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHead title="Why ProAgent VA exists." />

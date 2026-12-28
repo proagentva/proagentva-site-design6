@@ -47,3 +47,9 @@ export function toolColor(name) {
   for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return HUES[h % HUES.length];
 }
+
+// Our own apps. Logos and screenshots still to come from Saif.
+export const APPS = [
+  ["Get ARV", "Estimates after-repair value and underwrites a property with AI."],
+  ["CRM Pro", "One place for your leads, follow-ups and deals, built for real estate teams."],
+];

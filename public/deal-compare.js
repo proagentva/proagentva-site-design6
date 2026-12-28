@@ -7,53 +7,36 @@
   // Step label, two outcomes and the short explanation for each.
   const stages = [
     [
-      'Lead intake',
-      'Four channels, no shared record',
-      'One lead in your CRM',
-      'The seller’s inquiry gets buried among calls, form submissions, texts and emails.',
-      'Ads, calls, texts and emails feed one CRM. The seller’s details stay together.',
-    ],
-    [
       'First reply',
       'The seller is still waiting',
       'The seller gets an instant text',
       'Hours pass without a reply. The seller starts reaching out to other investors.',
       'An automatic text confirms the inquiry and tells the seller to expect a call.',
+      ['Set up the reply and make the call', 'Get on with your day'],
     ],
     [
       'Seller call',
       'A missed call and missing details',
       'One call answers four questions',
-      'The seller leaves a voicemail. The timeline, asking price and repairs are still unknown.',
-      'We confirm urgency, motivation, asking price and property condition with the seller.',
+      'The timeline, asking price and repairs are still unknown.',
+      'We confirm urgency, motivation, asking price and property condition.',
+      ['Call and qualify the seller', 'See the notes in your CRM'],
     ],
     [
-      'Underwriting',
-      'Only asking prices are visible',
-      'Three nearby sales guide the offer',
-      'Asking prices fill the screen, but they don’t tell you what similar homes sold for.',
-      'We compare recent sales on a map, then factor in repairs and costs before making an offer.',
-    ],
-    [
-      'Contract',
+      'Offer',
       'The offer goes out late',
-      'The seller signs for $170,000',
-      'The seller is weighing other offers. The delay leaves less time to find a buyer.',
-      'We send the offer, confirm acceptance and collect the seller’s signature.',
+      'Your numbers are ready',
+      'The seller already has another offer, and you’re still working out the price.',
+      'We compare recent sales and factor in repairs, so you can offer with confidence.',
+      ['Underwrite the property', 'Set the price and make the offer'],
     ],
     [
-      'Buyer outreach',
+      'Buyer',
       'The deadline is getting close',
       'A buyer accepts at $185,000',
-      'The contract comes back late. One buyer passes and the others haven’t replied.',
-      'We market the property to qualified buyers. One accepts the terms and moves forward.',
-    ],
-    [
-      'Closing',
-      'The contract expires',
-      'The assignment fee hits the bank',
-      'No buyer commits before the deadline. The deal falls through and no fee is earned.',
-      'We coordinate title, paperwork and closing. The bank confirms the $15,000 deposit.',
+      'One buyer passes and the others don’t reply. No buyer means no fee.',
+      'Your contract is $170,000, so that’s a $15,000 fee before expenses.',
+      ['Market the deal and track the paperwork', 'Choose the buyer and get paid'],
     ],
   ];
   const icon = {
@@ -196,46 +179,6 @@
     box(x, y, w, 46, 23, '#d0fae9') + ok(x + 24, y + 23, 12) + txt(x + 45, y + 30, label, 20, emerald);
   // SVG coordinates and labels are illustrative. No network or application credentials are needed.
   // Each illustration is created only while its scene is active.
-  function intake() {
-    const rows = ['Ads', 'Phone call', 'SMS', 'Email'],
-      icons = ['megaphone', 'phone', 'chat', 'mail'];
-    return (
-      repeat(4, (i) => {
-        let cy = 93 + i * 105,
-          dy = 218 + 24 * i;
-        let link = 'M208 ' + cy + ' C305 ' + cy + ' 264 ' + dy + ' 362 ' + dy;
-        return (
-          path(link, 'none', '#598fd0', 2) +
-          `<path class="stream" style="--delay:${i * 210}ms" d="${link}" fill="none" stroke="${i % 2 ? '#ff983c' : '#85e7ff'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 45"/>` +
-          animate(
-            panel(15, cy - 35, 202, 70, 16) +
-              box(26, cy - 23, 46, 46, 12, i % 2 ? '#ffead5' : '#e8e8e7') +
-              ico(icons[i], 36, cy - 13, 26, i % 2 ? '#e56113' : '#2757d9') +
-              txt(83, cy + 7, rows[i], 19),
-            i * 64,
-          )
-        );
-      }) +
-      animate(
-        panel(333, 137, 324, 284, 26) +
-          ico('database', 356, 234, 27, '#2963e6') +
-          txt(394, 256, 'Your CRM', 22) +
-          path('M355 271h280', 'none', '#dddddc', 1.5) +
-          txt(358, 305, '128 Maple St', 27) +
-          txt(358, 338, 'Seller inquiry', 21, slate, 'start', false) +
-          chip(356, 358, 'Lead added', 167),
-        100,
-      ) +
-      animate(use('villa', 366, 13, 0.745), 265, 'lift') +
-      animate(
-        dot(611, 187, 29, '#ffffff') +
-          dot(611, 187, 25, 'url(#hot)') +
-          txt(611, 195, '+1', 23, white, 'middle'),
-        560,
-        'pop',
-      )
-    );
-  }
   function sms() {
     return (
       at(
@@ -396,56 +339,6 @@
       )
     );
   }
-  function contract() {
-    return (
-      animate(
-        at(
-          132,
-          24,
-          panel(0, 0, 418, 450, 23) +
-            box(24, 26, 55, 56, 12, '#ececeb') +
-            ico('deal', 35, 36, 34, '#275adb') +
-            txt(95, 62, 'Purchase agreement', 26) +
-            path('M27 103h362', 'none', '#cfcfce', 2) +
-            txt(29, 147, '128 Maple St', 25) +
-            txt(29, 194, 'Offer amount', 19, slate, 'start', false) +
-            txt(27, 245, '$170,000', 47) +
-            box(30, 272, 334, 8, 4, '#d8d8d7') +
-            box(30, 293, 231, 8, 4, '#d8d8d7') +
-            path('M30 388h357', 'none', '#a0a09f', 2) +
-            txt(30, 420, 'Seller signature', 18, slate),
-        ),
-        20,
-      ) +
-      animate(
-        at(
-          434,
-          156,
-          box(0, 0, 214, 62, 31, '#c8f7e5') + ok(33, 31, 18) + txt(62, 39, 'Accepted', 26, emerald),
-        ),
-        300,
-        'pop',
-      ) +
-      animate(
-        ico('plane', 44, 208, 44, white) +
-          `<path d="M24 276Q77 288 105 258" fill="none" stroke="#b9b9b8" stroke-width="3" stroke-dasharray="6 7"/>`,
-        45,
-        'send',
-      ) +
-      `<path class="trace" style="--delay:510ms" pathLength="1" stroke-linecap="round" stroke-linejoin="round" d="M186 394 Q195 362 230 349 C264 335 237 368 213 367 Q263 380 229 395 T197 386 Q194 376 219 379 T256 386 Q289 351 274 383 Q262 400 299 371 Q299 392 314 383 C370 310 356 365 320 385 Q304 405 351 379 Q347 399 361 386 Q389 375 396 385 Q458 384 482 365" stroke="#2448bb" stroke-width="4.6" fill="none"/>` +
-      animate(
-        at(
-          428,
-          426,
-          box(0, 0, 169, 57, 16, 'url(#hot)') +
-            ico('check', 15, 13, 30, white) +
-            txt(55, 37, 'Signed', 25, '#212120'),
-        ),
-        1040,
-        'pop',
-      )
-    );
-  }
   function buyers() {
     return (
       animate(
@@ -523,56 +416,6 @@
   const ghost = (x, y, scale) => '<g class="muted">' + use('villa', x, y, scale) + '</g>';
   const extraDefs =
     '<defs><linearGradient id="mist" x1=".1" x2=".25" y2="1"><stop stop-color="#fffdfd"/><stop offset="1" stop-color="#dcdcdb"/></linearGradient><linearGradient id="case" x1="0" x2=".85" y2="1"><stop stop-color="#babab9"/><stop offset=".53" stop-color="#3c3c3b"/><stop offset=".58" stop-color="#878786"/><stop offset="1" stop-color="#4a4a49"/></linearGradient></defs>';
-  function clutter() {
-    // Loose, independently animated notifications surround a phone with no unified record.
-    const notice = (x, y, angle, i, id, a, b, n) =>
-      animate(
-        turn(
-          angle,
-          x + 125,
-          y + 50,
-          paper(x, y, 252, 100, 20) +
-            box(x + 15, y + 21, 58, 58, 17, blush) +
-            ico(id, x + 27, y + 33, 34, wine) +
-            txt(x + 86, y + 42, a, 24, dark) +
-            txt(x + 86, y + 75, b, 20, ash, 'start', false) +
-            animate(
-              dot(x + 234, y + 2, 24, '#fff') +
-                dot(x + 234, y + 2, 21, red) +
-                txt(x + 234, y + 10, n, 22, white, 'middle'),
-              300 + i * 120,
-              'pop',
-            ),
-        ),
-        100 + 127 * i,
-        'scatter',
-      );
-    return (
-      animate(
-        turn(
-          -7,
-          335,
-          250,
-          box(206, 45, 262, 411, 42, '#181817') +
-            box(206, 37, 262, 410, 42, 'url(#case)') +
-            box(210, 41, 254, 402, 38, '#1c1c1b') +
-            box(219, 51, 236, 382, 31, '#cececd') +
-            box(295, 62, 81, 18, 9, '#1b1b1a') +
-            ghost(231, 102, 0.58) +
-            txt(338, 295, '128 Maple St', 24, dark, 'middle') +
-            repeat(3, (i) => box(266, 317 + 22 * i, 142 - i * 13, 9, 4, '#9f9f9e')) +
-            box(290, 412, 89, 7, 4, '#7a7a79'),
-        ),
-        0,
-        'lift',
-      ) +
-      notice(20, 103, -9, 0, 'browser', 'Web form', 'New inquiry', '3') +
-      notice(404, 57, 8, 1, 'mail', 'Email', 'Unread', '12') +
-      notice(18, 315, 7, 2, 'phone', 'Calls', 'Missed', '5') +
-      notice(397, 287, -9, 3, 'chat', 'SMS', 'Unanswered', '7') +
-      animate(at(314, 375, warn(0, 0, 37)), 780, 'pop')
-    );
-  }
   function waiting() {
     const clock =
       dot(283, 228, 176, '#1c1c1b') +
@@ -653,50 +496,6 @@
         70,
       ) +
       animate(warn(285, 57, 27), 720, 'pop')
-    );
-  }
-  function tabs() {
-    const tab = (x, y, w, a, heading, total, i) =>
-      animate(
-        turn(
-          a,
-          x + w / 2,
-          y + 100,
-          paper(x, y, w, 213, 18) +
-            box(x + 10, y + 10, w - 20, 43, 11, '#d0d0cf') +
-            repeat(3, (j) => dot(x + 29 + j * 18, y + 31, 5.5, j ? '#9c9c9b' : '#eb6770')) +
-            txt(x + 92, y + 39, heading, 22, dark) +
-            ghost(x + 18, y + 75, 0.38) +
-            (i === 0
-              ? box(x + 170, y + 95, 120, 12, 6, '#c4c4c3') + box(x + 170, y + 128, 85, 10, 5, '#cececd')
-              : txt(x + (i === 1 ? 187 : 166), y + 118, total, 27, dark) +
-                txt(x + (i === 1 ? 193 : 166), y + 155, 'List price', 22, ash, 'start', false)),
-        ),
-        110 + i * 113,
-        'scatter',
-      );
-    return (
-      tab(54, 41, 383, -6, 'Property listing', '$295,000', 0) +
-      tab(265, 111, 375, 8, 'New listing', '$279,000', 1) +
-      tab(41, 220, 391, 1, 'Saved listing', '$255,000', 2) +
-      animate(
-        turn(
-          -7,
-          500,
-          345,
-          paper(375, 293, 274, 169) +
-            box(394, 313, 235, 58, 12, '#343433') +
-            txt(607, 353, '$  ? ? ?', 33, '#ffb9c0', 'end') +
-            repeat(
-              5,
-              (j) =>
-                box(394 + j * 48, 389, 41, 48, 9, j === 4 ? red : '#c4c4c3') +
-                txt(414 + j * 48, 422, ['+', '−', '×', '÷', '='][j], 28, j === 4 ? white : dark, 'middle'),
-            ),
-        ),
-        540,
-        'pop',
-      )
     );
   }
   function late() {
@@ -781,63 +580,8 @@
         .join('')
     );
   }
-  // Both endings show the same kind of fee, before expenses.
-  function outcome(won) {
-    const color = won ? emerald : wine;
-    const label = won ? 'Closing complete' : 'Closing missed';
-    const bits = won
-      ? ['Title cleared', 'Documents signed', 'Funds released']
-      : ['Deadline passed', 'No buyer confirmed', 'Contract expired'];
-    const scene =
-      paper(77, 42, 451, 309) +
-      txt(109, 97, label, 32, dark) +
-      path('M108 120H490', 'none', '#cbcbca', 2) +
-      bits
-        .map((v, i) =>
-          animate(
-            (won ? ok(130, 162 + i * 52, 15) : warn(130, 162 + i * 52, 15, 'cross')) +
-              txt(162, 171 + i * 52, v, 25, dark),
-            100 + 137 * i,
-            'enter',
-          ),
-        )
-        .join('');
-    const marker = animate(
-      dot(531, 170, 83, won ? '#23e8ae20' : '#f94f6427') +
-        dot(531, 170, 63, won ? '#12bd8b' : red) +
-        ico(won ? 'check' : 'cross', 495, 134, 72, white),
-      480,
-      'pop',
-    );
-    const result = animate(
-      panel(175, 299, 425, 179, 25) +
-        box(201, 326, 61, 61, 19, won ? '#eaeae9' : blush) +
-        ico('bank', 214, 339, 35, won ? '#3062d3' : wine) +
-        txt(279, 365, 'Assignment fee', 29, dark) +
-        txt(207, 447, won ? '+$15,000' : '$0', 64, color) +
-        (won ? ok(545, 425, 22) : warn(545, 425, 22, 'cross')),
-      630,
-      'send',
-    );
-    const confetti = won
-      ? repeat(15, (i) => {
-          const a = (i * 2 * Math.PI) / 15,
-            r = 99 + (i % 3) * 8;
-          return animate(
-            at(
-              531 + Math.cos(a) * r,
-              170 + Math.sin(a) * r,
-              turn(i * 31, 0, 0, box(-4, -7, 8, 14, 2, [orange, '#69efc6', '#bcbcbb', white][i % 4])),
-            ),
-            620 + 23 * i,
-            'burst',
-          );
-        })
-      : '';
-    return animate(scene) + marker + result + confetti;
-  }
-  const before = [clutter, waiting, missed, tabs, late, idle, () => outcome(false)];
-  const after = [intake, sms, qualification, underwriting, contract, buyers, () => outcome(true)];
+  const before = [waiting, missed, late, idle];
+  const after = [sms, qualification, underwriting, buyers];
 
   const css = `:host([data-idle]) *{animation-play-state:paused!important}
 .enter,.pop,.send,.lift,.appear,.trace{animation-delay:var(--delay,0ms);animation-fill-mode:both}
@@ -858,7 +602,7 @@
 @keyframes send{0%{opacity:0;transform:translate(-55px,27px)}100%{opacity:1;transform:none}}
 @keyframes scroll{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 :host {
- display:block;position:relative;isolation:isolate;background:transparent;min-width:0;--top:var(--deal-top,0px);--v:calc(100svh - var(--top));
+ display:block;position:relative;isolation:isolate;background:transparent;min-width:0;--top:var(--deal-top,0px);--v:calc(100svh - var(--top) - var(--deal-bottom,0px));
  --accent:var(--deal-accent,#ff974b);--h:var(--deal-heading,Manrope,Inter,Arial,sans-serif);--b:var(--deal-body,Inter,Arial,sans-serif);
  color:#f6f6f5;font:400 16px/1.5 var(--b)
 }
@@ -867,14 +611,14 @@ button:focus-visible{outline:3px solid #c1c1c0;outline-offset:4px;border-radius:
 button:disabled{opacity:.32;cursor:default}svg{display:block;overflow:visible;flex-shrink:0}
 .heavy{font-family:var(--h);font-weight:700;letter-spacing:-.026em}.normal{font-family:var(--b);font-weight:400;letter-spacing:-.012em}
 .sr{position:absolute;top:0;left:0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.run{position:relative;height:calc(var(--v) + 6 * clamp(280px,48svh,600px))}
+.run{position:relative;height:calc(var(--v) + 3 * clamp(230px,38svh,460px))}
 .pin{position:sticky;top:var(--top);height:var(--v);display:grid;place-items:center}
 .wrap{width:min(89%,1380px);height:min(100%,1100px);padding:clamp(18px,4.1svh,62px) 0 clamp(16px,2.5svh,40px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(15px,2.9svh,36px)}
 .head{text-align:center;position:relative}
 h2,h3,h4,p{margin:0}h2{font:700 clamp(36px,min(4.15vw,6.5svh),69px)/1.08 var(--h);letter-spacing:-.057em;text-wrap:balance}
 h2 span{color:var(--accent)}
-.track{margin:0 auto;width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;--r:40px}
-.rail{position:absolute;top:calc(var(--r)/2);left:calc(100% / 14);right:calc(100% / 14);height:2px;background:#ababaa4d;isolation:isolate}
+.track{margin:0 auto;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;--r:40px}
+.rail{position:absolute;top:calc(var(--r)/2);left:calc(100% / 8);right:calc(100% / 8);height:2px;background:#ababaa4d;isolation:isolate}
 .progress{display:block;height:100%;background:linear-gradient(90deg,#f97826,#ffac56);transform-origin:left;transform:scaleX(0)}
 .step{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 clamp(13px,1.06vw,16px)/1.25 var(--h);color:#c1c1c0;position:relative;transition:color .24s;letter-spacing:-.012em}
 .node{display:grid;place-items:center;width:var(--r);height:var(--r);border-radius:50%;background:#242423;border:1px solid #4a4a49;color:#c8c8c7;transition:color .25s,background .25s,box-shadow .35s,border-color .35s}
@@ -902,6 +646,8 @@ h2 span{color:var(--accent)}
 .notes{width:100%;min-height:calc(1.22 * var(--size) + 3.14 * var(--small) + 9px);--size:clamp(20px,min(2.04vw,3.1svh),33px);--small:clamp(15px,min(1.21vw,2.04svh),19px);padding:0 2%}
 .notes h4{font:700 var(--size)/1.22 var(--h);letter-spacing:-.038em;text-wrap:balance}
 .notes p{font-size:var(--small);line-height:1.5;letter-spacing:-.012em;color:#d5d5d4;max-width:32em;margin:8px auto 0;text-wrap:pretty}
+.who{list-style:none;margin:12px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}ul[aria-hidden]{visibility:hidden}.who li{display:flex;align-items:center;gap:8px;font:600 clamp(13px,1.05vw,16px)/1.25 var(--b);background:#ffffff12;border:1px solid #ffffff24;border-radius:10px;padding:6px 12px 6px 6px;text-align:left}.who b{font:700 13px var(--h);border-radius:6px;padding:4px 8px;background:#ff7a40;color:#180800}.who li+li b{background:#f2f2f0}
+.lane{align-content:start}
 .bar{position:relative;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;border-top:1px solid #b7b7b635;padding-top:clamp(12px,2.2svh,24px);font-size:14px;color:#d3d3d2}
 .tools,.advance,.hint,.illustrative,.play,.skip,.name{display:flex;align-items:center;gap:10px}
 .advance{justify-content:flex-end}
@@ -938,6 +684,7 @@ h2 span{color:var(--accent)}
  .bar{padding-top:6px}.play,.arrow{height:33px}.arrow{width:33px}
 }
 @media(max-width:760px) and (min-height:530px){
+ .bad .who{display:none}.who{margin-top:7px;gap:5px}.who li{padding:4px 9px 4px 4px}.who b{padding:2px 7px}
  .wrap{width:min(92%,570px);padding:2.4svh 0 1.6svh;gap:1.55svh}
  .head h2{font-size:clamp(26px,min(8vw,4.6svh),41px)}
  h2 span{display:block}.track{--r:36px}.label{display:none}.node svg{width:19px;height:19px}
@@ -990,15 +737,12 @@ h2 span{color:var(--accent)}
  .head{display:block}
 }
 `;
-  const navIcons = ['database', 'chat', 'phone', 'pin', 'deal', 'people', 'bank'];
+  const navIcons = ['chat', 'phone', 'pin', 'people'];
   const descriptions = [
-    'Ads, phone calls, SMS and email route into a single CRM. A seller record appears for 128 Maple Street.',
     'The text reads “We just received your inquiry. One of our representatives will be in touch soon.”',
     'The seller is relocating within 30 days. They ask $185,000. The roof needs work.',
     'Nearby comparable homes sold for $241,000, $248,000 and $246,000. Average sale price is $245,000.',
-    'The seller accepts a $170,000 offer and signs the purchase agreement.',
     'The listing goes to three potential buyers. Buyer B accepts.',
-    'Title cleared, documents signed and funds released. The bank confirms the deposit.',
   ];
   const clamp = (x, min = 0, max = 1) => Math.max(min, Math.min(max, x));
   class DealCompare extends HTMLElement {
@@ -1022,7 +766,7 @@ h2 span{color:var(--accent)}
     </div>
     <nav class="track" aria-label="Compare deal stages">
       <div class="rail"><span class="progress"></span></div>
-      ${stages.map(([name], i) => `<button type="button" class="step" aria-label="Step ${i + 1} of 7, ${name}" title="${name}"><span class="node">${ico(navIcons[i], 0, 0, 21)}</span><span class="label">${name}</span></button>`).join('')}
+      ${stages.map(([name], i) => `<button type="button" class="step" aria-label="Step ${i + 1} of 4, ${name}" title="${name}"><span class="node">${ico(navIcons[i], 0, 0, 21)}</span><span class="label">${name}</span></button>`).join('')}
     </nav>
     <div class="comparison">
      ${[0, 1]
@@ -1071,7 +815,7 @@ h2 span{color:var(--accent)}
           get('detail-label').textContent = (j ? 'With' : 'Without') + ' ProAgentVA';
           get('detail-label').style.color = j ? '#69f0c5' : '#ff939c';
           root.getElementById('detail-title').textContent = row[j + 1];
-          const more = j && i === 1 ? ' ' + descriptions[1].replace('The text reads ', '') : '';
+          const more = j && i === 0 ? ' ' + descriptions[0].replace('The text reads ', '') : '';
           get('description').textContent = row[j + 3] + more;
           get('detail-visual').innerHTML = (j ? after : before)[i]().replaceAll('streetmap', 'detail-map');
           dialog.showModal();
@@ -1100,7 +844,7 @@ h2 span{color:var(--accent)}
       });
       on(this.next, 'click', () => {
         this.stop();
-        this.seek(Math.min(this.index + 1, 6));
+        this.seek(Math.min(this.index + 1, 3));
       });
       this.pin = get('pin');
       this.progress = get('progress');
@@ -1118,11 +862,11 @@ h2 span{color:var(--accent)}
         item.addEventListener(
           'keydown',
           (e) => {
-            let k = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: 6 }[e.key];
+            let k = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: 3 }[e.key];
             if (k == null) return;
             e.preventDefault();
             this.stop();
-            k = clamp(k, 0, 6);
+            k = clamp(k, 0, 3);
             this.steps[k].focus({ preventScroll: true });
             this.seek(k);
           },
@@ -1192,12 +936,12 @@ h2 span{color:var(--accent)}
     sync() {
       const { y, span } = this.metrics();
       this.compact = span < 2;
-      const p = this.compact ? Math.max(0, this.index) : clamp((scrollY - y) / span) * 6;
+      const p = this.compact ? Math.max(0, this.index) : clamp((scrollY - y) / span) * 3;
       this.show(p);
     }
     show(p) {
       this.p = p;
-      this.progress.style.transform = 'scaleX(' + p / 6 + ')';
+      this.progress.style.transform = 'scaleX(' + p / 3 + ')';
       const i = Math.round(p);
       const drift = this.reduce.matches ? 0 : p - i;
       this.drawings.forEach((drawing, j) => {
@@ -1217,35 +961,35 @@ h2 span{color:var(--accent)}
         if (k === i) b.setAttribute('aria-current', 'step');
         else b.removeAttribute('aria-current');
       });
-      const [name, left, right, a, b] = stages[i];
-      this.label.innerHTML = '<i>0' + (i + 1) + ' / 07</i> ' + name;
+      const [name, left, right, a, b, who] = stages[i];
+      this.label.innerHTML = '<i>0' + (i + 1) + ' / 04</i> ' + name;
       this.drawings.forEach((drawing, j) => {
         const title = j ? right : left;
         const body = j ? b : a;
-        this.notes[j].innerHTML = '<div class="appear"><h4>' + title + '</h4><p>' + body + '</p></div>';
+        this.notes[j].innerHTML = '<div class="appear"><h4>' + title + '</h4><p>' + body + '</p>' + ('<ul class="who"' + (j ? '' : ' aria-hidden="true"') + '><li><b>We</b>' + who[0] + '</li><li><b>You</b>' + who[1] + '</li></ul>') + '</div>';
         drawing.innerHTML = (j ? after : before)[i]();
       });
       this.status.textContent =
         'Step ' +
         (i + 1) +
-        ' of 7, ' +
+        ' of 4, ' +
         name +
         '. Without ProAgentVA. ' +
         a +
         ' With ProAgentVA. ' +
         b +
         ' ' +
-        descriptions[i];
+        descriptions[i] + ' We: ' + who[0] + '. You: ' + who[1] + '.';
       this.prev.disabled = i === 0;
-      this.next.disabled = i === 6;
+      this.next.disabled = i === 3;
       this.longNote.textContent =
-        i === 6 ? 'Illustrative fees · Before expenses' : 'Example deal · 128 Maple St';
+        'Example deal · 128 Maple St';
       this.shortNote.innerHTML =
-        i === 6 ? 'Example fees<small>Before costs</small>' : 'Example deal<small>128 Maple St</small>';
+        'Example deal<small>128 Maple St</small>';
       this.controls();
     }
     controls() {
-      const done = this.index === 6;
+      const done = this.index === 3;
       this.play.innerHTML =
         ico(this.playing ? 'pause' : done ? 'replay' : 'play', 0, 0, 20) +
         (this.playing ? 'Pause' : done ? 'Replay' : this.index > 0 ? 'Play' : 'Play all');
@@ -1268,7 +1012,7 @@ h2 span{color:var(--accent)}
         this.show(i);
         return;
       }
-      window.scrollTo({ top: y + (span * i) / 6, behavior: 'instant' });
+      window.scrollTo({ top: y + (span * i) / 3, behavior: 'instant' });
       this.show(i);
     }
     stop() {

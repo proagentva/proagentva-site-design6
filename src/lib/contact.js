@@ -1,6 +1,6 @@
 // Business contact details, used in the header, footer, CTAs and structured data.
 export const PHONES = [
-  { country: "US", label: "US", display: "(405) 871-7705", tel: "+14058717705" },
+  { country: "US", label: "US", display: "(914) 540-6210", tel: "+19145406210" },
   { country: "PK", label: "PAK", display: "+92 304 5991593", tel: "+923045991593" },
 ];
 export const US_PHONE = PHONES[0];

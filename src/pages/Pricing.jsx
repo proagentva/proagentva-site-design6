@@ -12,11 +12,11 @@ import { TIERS } from "@/content/tiers";
 import { FAQ } from "@/content/faq";
 
 export default function Pricing() {
-  usePageMeta({ title: "Pricing | Pro Agent VA Services", description: "Four operations systems for U.S. real estate businesses, backed by a money-back guarantee.", path: "/pricing" });
+  usePageMeta({ title: "Pricing | Pro Agent VA Services", description: "Four operations systems for U.S. real estate businesses, with a money-back guarantee on cold calling.", path: "/pricing" });
   return (
     <PageShell>
       <PageHero title="Pay for a result, not a seat.">
-        <Link to="/guarantee" className="mt-7 inline-flex min-h-[44px] items-center gap-2 text-[19px] font-semibold hover:text-brand-amber"><ShieldCheck className="h-6 w-6 text-brand-orange" aria-hidden /> Every system comes with our money-back guarantee</Link>
+        <Link to="/guarantee" className="mt-7 inline-flex min-h-[44px] items-center gap-2 text-[19px] font-semibold hover:text-brand-amber"><ShieldCheck className="h-6 w-6 text-brand-orange" aria-hidden /> Our cold calling comes with a money-back guarantee</Link>
       </PageHero>
       <section className="bg-light py-20">
         <div className="wrap grid gap-6 md:grid-cols-2 xl:grid-cols-4">

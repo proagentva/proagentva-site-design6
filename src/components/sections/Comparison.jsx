@@ -16,7 +16,7 @@ const ROWS = [
   ["Weekly results report", "If you build it", <S key="s" />, <Y key="y" />],
   ["Marketing and back office too", "More hires", "More freelancers", <Y key="y" />],
   ["Custom apps", <S key="s" />, <S key="s" />, <Y key="y" />],
-  ["Money-back guarantee", <N key="n" />, <S key="s" />, <Y key="y" />],
+  ["Money-back guarantee on calling", <N key="n" />, <S key="s" />, <Y key="y" />],
 ];
 
 export default function Comparison() {

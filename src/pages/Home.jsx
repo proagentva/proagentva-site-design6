@@ -10,6 +10,7 @@ import WhatWeRun from "@/components/sections/WhatWeRun";
 import HumanAI from "@/components/sections/HumanAI";
 import AppsOrbit from "@/components/sections/AppsOrbit";
 import TeamTrust from "@/components/sections/TeamTrust";
+import FirstMonth from "@/components/sections/FirstMonth";
 import FaqList from "@/components/sections/FaqList";
 import AuditSection from "@/components/sections/AuditSection";
 
@@ -25,7 +26,7 @@ export default function Home() {
       <ClientsMap />
       <section className="bg-deep-alt">
         <DealCompare nextId="after-story" />
-        <p className="wrap pb-10 text-center text-[15px] text-soft">Example deal. The $15,000 is an illustrative assignment fee before expenses ($185,000 buyer price less the $170,000 seller contract). Results vary.</p>
+        <p className="wrap pb-12 text-center text-[15px] text-soft">Example deal with illustrative numbers. Results vary.</p>
       </section>
       <div id="after-story" tabIndex={-1} />
       <SampleCall />
@@ -35,6 +36,7 @@ export default function Home() {
       <HumanAI />
       <AppsOrbit />
       <TeamTrust />
+      <FirstMonth />
       <FaqList />
       <AuditSection />
     </PageShell>

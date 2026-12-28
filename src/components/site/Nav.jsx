@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, Phone, ShieldCheck, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import Logo from "./Logo";
 import Flag from "./Flag";
+import TopBar from "./TopBar";
 import { TIERS } from "@/content/tiers";
 import { US_PHONE } from "@/lib/contact";
 
@@ -42,14 +43,9 @@ export default function Nav() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${scrolled || open ? "bg-coal-950 shadow-[0_1px_0_rgba(255,255,255,.12)]" : ""}`}>
-      {/* The guarantee sits above the menu, and folds away once you scroll */}
+      {/* Moving bar above the menu. It folds away once you scroll. */}
       <div className={`grid transition-[grid-template-rows] duration-300 ${scrolled || open ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
-        <div className="overflow-hidden bg-brand-orange text-[#180800]">
-          <Link to="/guarantee" tabIndex={scrolled || open ? -1 : 0} className="wrap flex min-h-[44px] items-center justify-center gap-2 py-1.5 text-center text-[15px] font-semibold leading-snug sm:text-[16px]">
-            <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden />
-            <span>Get results, or get your money back. <span className="whitespace-nowrap underline underline-offset-4">Our guarantee</span></span>
-          </Link>
-        </div>
+        <div className="overflow-hidden"><TopBar hidden={scrolled || open} /></div>
       </div>
       <div className="wrap flex h-[76px] items-center justify-between gap-6">
         <Logo />

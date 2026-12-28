@@ -7,7 +7,7 @@ import { CASES } from "@/content/proof";
 import usePageMeta from "@/hooks/usePageMeta";
 
 export default function ResultsPage() {
-  usePageMeta({ title: "Results and Case Studies | Pro Agent VA Services", description: "Real results from real estate businesses: 300+ leads a month, 13+ deals in a quarter and a 7.5x return on ad spend.", path: "/results" });
+  usePageMeta({ title: "Results and Case Studies | Pro Agent VA Services", description: "Real results from real estate businesses: 160 seller leads a month from 3 cold callers, 13+ deals in a quarter and a 7.5x return on ad spend.", path: "/results" });
   return (
     <PageShell>
       <PageHero title="The numbers our clients got." />

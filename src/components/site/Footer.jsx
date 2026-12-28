@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import Flag from "./Flag";
+import SocialIcon from "./SocialIcon";
 import { PHONES, EMAIL, ADDRESS, SOCIALS } from "@/lib/contact";
 import { TIERS } from "@/content/tiers";
 
@@ -23,6 +24,11 @@ export default function Footer() {
             ))}
             <a href={`mailto:${EMAIL}`} className="hover:text-brand-amber">{EMAIL}</a>
             <span className="text-[16px] text-soft">{ADDRESS}</span>
+            <span className="mt-3 flex gap-3">
+              {SOCIALS.map((s) => (
+                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Pro Agent VA on ${s.label}`} title={s.label} className="social"><SocialIcon name={s.label} /></a>
+              ))}
+            </span>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
@@ -37,7 +43,7 @@ export default function Footer() {
       <div className="border-t border-white/15">
         <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-3 py-6 text-[15px] text-soft">
           <span>© 2026 Pro Agent VA Services</span>
-          <span className="flex flex-wrap gap-x-5 gap-y-2">{SOCIALS.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">{s.label}</a>)}</span>
+          
           <span className="flex gap-5"><Link to="/privacy-policy" className="hover:text-white">Privacy</Link><Link to="/terms" className="hover:text-white">Terms</Link></span>
         </div>
       </div>

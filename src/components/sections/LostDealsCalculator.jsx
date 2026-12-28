@@ -1,26 +1,31 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import LeadWindows from "./LeadWindows";
 import { setCalc } from "@/lib/calcStore";
 
+export const CALC_START = { leads: 80, missed: 30, close: 4, fee: 10000 };
 const FIELDS = [
-  { k: "leads", label: "Seller leads a month", min: 10, max: 500, step: 10, fmt: (v) => v },
-  { k: "missed", label: "Leads you never reach or follow up", min: 5, max: 80, step: 5, fmt: (v) => `${v}%` },
-  { k: "close", label: "Reached leads you close", min: 1, max: 15, step: 1, fmt: (v) => `${v}%` },
-  { k: "fee", label: "Average profit per deal", min: 2500, max: 50000, step: 2500, fmt: (v) => `$${v.toLocaleString("en-US")}` },
+  { k: "leads", label: "Seller leads a month", min: 10, max: 200, step: 10, fmt: (v) => v },
+  { k: "missed", label: "Leads you never reach or follow up", min: 5, max: 50, step: 5, fmt: (v) => `${v}%` },
+  { k: "close", label: "Reached leads you close", min: 1, max: 8, step: 1, fmt: (v) => `${v}%` },
+  { k: "fee", label: "Average profit per deal", min: 2500, max: 25000, step: 2500, fmt: (v) => `$${v.toLocaleString("en-US")}` },
 ];
+const usd = (n) => `$${(Math.round(n / 1000) * 1000).toLocaleString("en-US")}`;
+const count = (n) => (n < 3 ? n.toFixed(1).replace(/\.0$/, "") : String(Math.round(n)));
 
 // Plain arithmetic on the visitor's own numbers:
 // leads × share missed × close rate × 12 months × profit per deal.
-export default function LostDealsCalculator() {
-  const [v, setV] = useState({ leads: 80, missed: 30, close: 4, fee: 10000 });
+// The low end counts missed leads closing at half the usual rate.
+export default function LostDealsCalculator({ v, setV }) {
   const touched = useRef(false);
-  const deals = v.leads * (v.missed / 100) * (v.close / 100) * 12;
-  const money = Math.round((deals * v.fee) / 1000) * 1000;
-  const dealsText = deals < 10 ? deals.toFixed(1).replace(/\.0$/, "") : Math.round(deals);
+  const high = v.leads * (v.missed / 100) * (v.close / 100) * 12;
+  const low = high / 2;
+  const money = `${usd(low * v.fee)}–${usd(high * v.fee)}`;
+  const deals = `${count(low)} to ${count(high)}`;
 
   useEffect(() => {
-    if (touched.current) setCalc(`${v.leads} leads/month, ${v.missed}% missed, ${v.close}% close rate, $${v.fee} per deal = about ${dealsText} deals and $${money} a year`);
-  }, [v, dealsText, money]);
+    if (touched.current) setCalc(`${v.leads} leads/month, ${v.missed}% missed, ${v.close}% close rate, $${v.fee} per deal = about ${deals} deals and ${money} a year`);
+  }, [v, deals, money]);
 
   return (
     <div className="panel p-5 text-white sm:p-6">
@@ -41,13 +46,14 @@ export default function LostDealsCalculator() {
           </div>
         ))}
       </div>
+      <LeadWindows missed={v.missed} className="mt-3 lg:hidden" />
       <div className="mt-2 border-t border-white/15 pt-3" aria-live="polite" aria-atomic="true">
-        <p className="text-[17px] text-soft">You could be losing about</p>
-        <p className="text-[44px] font-extrabold leading-none tracking-[-0.04em] text-brand-orange sm:text-[50px]">${money.toLocaleString("en-US")} <span className="text-[20px] font-bold tracking-normal text-white">a year</span></p>
-        <p className="mt-2 text-[17px] text-soft">That's about {dealsText} {dealsText === "1" ? "deal" : "deals"} from leads you already paid for.</p>
+        <p className="text-[17px] text-soft">Each year, you could be losing</p>
+        <p className="mt-1 whitespace-nowrap text-[clamp(27px,8.2vw,42px)] font-extrabold leading-none tracking-[-0.045em] text-brand-orange lg:text-[35px] xl:text-[42px]">{money}</p>
+        <p className="mt-2.5 text-[17px] text-soft">That's {deals} deals from leads you already paid for.</p>
       </div>
       <Link to="/free-audit" className="btn btn-ghost mt-4 w-full">Check my numbers for free</Link>
-      <p className="mt-2.5 text-[14px] leading-snug text-soft">An estimate. It assumes missed leads would close at the same rate as the ones you reach.</p>
+      <p className="mt-2.5 text-[14px] leading-snug text-soft">An estimate. The low end assumes missed leads close half as often as the ones you reach.</p>
     </div>
   );
 }

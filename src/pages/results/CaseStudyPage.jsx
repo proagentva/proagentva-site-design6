@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import PageShell from "@/components/site/PageShell";
 import PageHero from "@/components/site/PageHero";
 import CtaBand from "@/components/site/CtaBand";
+import { PhBlock } from "@/components/site/Ph";
 import { VideoReview } from "@/components/sections/Reviews";
 import { CASES, VIDEO_REVIEWS } from "@/content/proof";
 import usePageMeta from "@/hooks/usePageMeta";
@@ -18,6 +19,7 @@ export default function CaseStudyPage({ slug }) {
       <section className="bg-light py-20">
         <div className={`wrap grid gap-14 ${review ? "lg:grid-cols-[1.6fr_1fr]" : ""}`}>
           <div className="grid max-w-3xl content-start gap-12">
+            <PhBlock label={c.image} className="aspect-[16/8]" />
             <div><h2 className="text-[32px] text-coal-900">The problem</h2><p className="lead mt-3 text-body-muted">{c.challenge}</p></div>
             <div><h2 className="text-[32px] text-coal-900">What we did</h2><p className="lead mt-3 text-body-muted">{c.solution}</p></div>
             <div>

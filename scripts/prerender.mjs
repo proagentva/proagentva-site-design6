@@ -26,7 +26,7 @@ const organization = {
   image: OG_IMAGE,
   description:
     "Operations partner for U.S. real estate businesses: lead follow-up, acquisitions, marketing, back office and custom tools.",
-  telephone: "+1-405-871-7705",
+  telephone: "+1-914-540-6210",
   email: "hello@proagentva.com",
   address: {
     "@type": "PostalAddress",
@@ -42,7 +42,7 @@ const organization = {
     sameAs: "https://www.linkedin.com/in/saifshah24/",
   },
   contactPoint: [
-    { "@type": "ContactPoint", telephone: "+1-405-871-7705", contactType: "sales", areaServed: "US", availableLanguage: "English" },
+    { "@type": "ContactPoint", telephone: "+1-914-540-6210", contactType: "sales", areaServed: "US", availableLanguage: "English" },
     { "@type": "ContactPoint", telephone: "+92-304-5991593", contactType: "customer support", availableLanguage: "English" },
   ],
   sameAs: [

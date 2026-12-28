@@ -1,17 +1,52 @@
 import { Link } from "react-router-dom";
+import { Headset } from "lucide-react";
 import SectionHead from "../site/SectionHead";
 import Reveal from "../site/Reveal";
+import { PhBlock } from "../site/Ph";
 import { CASES } from "@/content/proof";
+
+// 160 leads as 160 dots, one row block per caller.
+function CallerDots({ callers, leads }) {
+  const per = Array.from({ length: callers }, (_, i) => Math.floor(leads / callers) + (i < leads % callers ? 1 : 0));
+  return (
+    <div className="grid gap-3" role="img" aria-label={`${leads} leads a month, split across ${callers} callers`}>
+      {per.map((n, c) => (
+        <div key={c} className="flex items-center gap-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-coal-900 text-white"><Headset className="h-5 w-5" aria-hidden /></span>
+          <span className="flex flex-1 flex-wrap gap-[5px]">{Array.from({ length: n }, (_, i) => <i key={i} className="leaddot" style={{ "--d": `${200 + i * 22 + c * 120}ms` }} />)}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function GrowBars({ bars }) {
+  const max = Math.max(...bars.map((b) => b[1]));
+  return (
+    <div className="grid gap-4">
+      {bars.map(([label, n, text], i) => (
+        <div key={label}>
+          <p className="flex justify-between text-[17px] font-semibold text-coal-900"><span>{label}</span><span>{text}</span></p>
+          <div className="mt-1.5 h-9 overflow-hidden rounded-lg bg-mist-100"><div className={`growbar h-full rounded-lg ${i ? "bg-gradient-to-r from-brand-orange to-[#FF9C66]" : "bg-coal-800"}`} style={{ width: `${(n / max) * 100}%`, "--d": `${i * 350}ms` }} /></div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function CaseCard({ c, delay = 0 }) {
   return (
-    <Reveal delay={delay} className="card flex flex-col p-7 sm:p-9">
-      <p className="text-[17px] text-body-muted"><span className="font-bold text-coal-900">{c.client}</span><br />{c.type}</p>
-      <p className="mt-8 text-[18px] text-body-muted">{c.from} became</p>
-      <p className="mt-1 text-[64px] font-extrabold leading-none tracking-[-0.05em] text-brand-rust sm:text-[88px]">{c.metric}</p>
-      <p className="mt-2 text-[22px] font-bold text-coal-900">{c.metricLabel}</p>
-      <p className="mt-5 text-body-muted">{c.line}</p>
-      <Link to={`/results/${c.slug}`} className="link mt-auto inline-flex min-h-[44px] items-center self-start pt-6 text-coal-900">Read the case study</Link>
+    <Reveal delay={delay} className="card flex flex-col overflow-hidden">
+      <PhBlock label={c.image} className="m-4 mb-0 aspect-[16/7]" />
+      <div className="flex flex-1 flex-col p-7 sm:p-9">
+        <p className="flex flex-wrap items-center justify-between gap-3 text-[18px]"><span className="font-bold text-coal-900">{c.client}</span><span className="rounded-lg bg-[#FFF1EA] px-3 py-1 text-[16px] font-semibold text-brand-rust">{c.type}</span></p>
+        <p className="mt-6 text-[18px] text-body-muted">{c.lead}</p>
+        <p className="mt-1 text-[64px] font-extrabold leading-none tracking-[-0.05em] text-brand-rust sm:text-[84px]">{c.metric}</p>
+        <p className="mt-2 text-[22px] font-bold text-coal-900">{c.metricLabel}</p>
+        <div className="mt-7">{c.chart.kind === "callers" ? <CallerDots {...c.chart} /> : <GrowBars {...c.chart} />}</div>
+        <p className="mt-6 text-body-muted">{c.line}</p>
+        <Link to={`/results/${c.slug}`} className="link mt-auto inline-flex min-h-[44px] items-center self-start pt-6 text-coal-900">Read the case study</Link>
+      </div>
     </Reveal>
   );
 }
