@@ -48,8 +48,8 @@ export function toolColor(name) {
   return HUES[h % HUES.length];
 }
 
-// Our own apps. Logos and screenshots still to come from Saif.
+// Our own products, separate from custom work for a client.
 export const APPS = [
-  ["Get ARV", "Estimates after-repair value and underwrites a property with AI."],
-  ["CRM Pro", "One place for your leads, follow-ups and deals, built for real estate teams."],
+  { name: "Get ARV", text: "Estimates after-repair value and underwrites a property with AI." },
+  { name: "CRM Pro", text: "One place for your leads, follow-ups and deals, built for real estate teams." },
 ];

@@ -14,7 +14,7 @@ const PAIRS = [
 export default function HumanAI() {
   const [met, setMet] = useState(false);
   return (
-    <section className="bg-light overflow-hidden py-20 sm:py-24">
+    <section className="bg-light section overflow-hidden">
       <div className="wrap"><SectionHead title="AI finds the next call. Our people make it." sub="AI does the fast, repetitive work. Trained people do the talking and own the result." /></div>
       <Handshake onMet={setMet} />
       <div className={`wrap sync ${met ? "on" : ""}`}>

@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import Reveal from "../site/Reveal";
-import { Ph } from "../site/Ph";
 import { trackEvent } from "@/lib/analytics";
 
 // Drop the recording in /public and set src, e.g. "/sample-call.mp3".
@@ -18,8 +17,9 @@ export default function SampleCall() {
     if (on) audio.current.pause();
     else { audio.current.play(); trackEvent("sample_call_play"); }
   };
+  if (!CALL.src) return null; // stays hidden until there is a real recording
   return (
-    <section className="bg-light py-20 sm:py-24">
+    <section className="bg-light section">
       <div className="wrap grid items-center [&>*]:min-w-0 gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <Reveal>
           <h2 className="h-section text-coal-900">Hear us qualify a seller.</h2>
@@ -39,7 +39,6 @@ export default function SampleCall() {
             {CALL.moments.map((m) => <li key={m} className="border-t-2 border-brand-orange pt-2 text-[16px] leading-snug text-soft">{m}</li>)}
           </ul>
           <p className="mt-6 border-t border-white/15 pt-5 text-soft">We only count a lead as qualified when the owner is open to selling and we know all four.</p>
-          {!CALL.src && <p className="mt-6"><Ph>Add a real call recording here</Ph></p>}
           {CALL.src && <audio ref={audio} src={CALL.src} preload="none" onPlay={() => setOn(true)} onPause={() => setOn(false)} onTimeUpdate={(e) => setP(e.target.currentTime / (e.target.duration || 1))} />}
         </Reveal>
       </div>

@@ -13,7 +13,7 @@ export default function NotFound() {
           <p className="mt-3 text-soft">It may have moved. Try one of these instead.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/" className="btn btn-primary">Go home</Link>
-            <Link to="/free-audit" className="btn btn-ghost">Free audit</Link>
+            <Link to="/free-audit" className="btn btn-ghost">Free Audit</Link>
           </div>
         </div>
       </section>

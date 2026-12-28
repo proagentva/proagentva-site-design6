@@ -3,12 +3,12 @@ import Logo from "./Logo";
 import Flag from "./Flag";
 import SocialIcon from "./SocialIcon";
 import { PHONES, EMAIL, ADDRESS, SOCIALS } from "@/lib/contact";
-import { TIERS } from "@/content/tiers";
+import { SERVICES } from "@/content/services";
 
 const COLS = [
-  { title: "Solutions", links: [...TIERS.map((t) => [t.name, `/solutions/${t.slug}`]), ["Marketing", "/marketing"]] },
-  { title: "Company", links: [["Results", "/results"], ["About", "/about"], ["Tools", "/tools"], ["Pricing", "/pricing"], ["FAQ", "/faq"]] },
-  { title: "Get started", links: [["Free audit", "/free-audit"], ["Contact", "/contact"], ["Our guarantee", "/guarantee"]] },
+  { title: "Services", links: SERVICES.map((x) => [x.name, `/services/${x.slug}`]) },
+  { title: "Company", links: [["Results", "/results"], ["About", "/about"], ["Contact", "/contact"]] },
+  { title: "Resources", links: [["Guides", "/resources"], ["Lead loss calculator", "/#calculator"], ["Tools we work in", "/tools"], ["FAQ", "/faq"]] },
 ];
 
 export default function Footer() {
@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
         <div>
           <Logo />
-          <p className="mt-5 max-w-sm text-soft">One accountable team for the operations behind U.S. real estate businesses.</p>
+          <p className="mt-5 max-w-sm text-soft">Managed operations, growth and technology for U.S. real estate businesses.</p>
           <div className="mt-6 grid gap-2.5">
             {PHONES.map((p) => (
               <a key={p.tel} href={`tel:${p.tel}`} className="inline-flex items-center gap-2.5 hover:text-brand-amber"><Flag country={p.country} /><span className="w-10 text-[15px] font-bold text-soft">{p.label}</span>{p.display}</a>
@@ -43,7 +43,6 @@ export default function Footer() {
       <div className="border-t border-white/15">
         <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-3 py-6 text-[15px] text-soft">
           <span>© 2026 Pro Agent VA Services</span>
-          
           <span className="flex gap-5"><Link to="/privacy-policy" className="hover:text-white">Privacy</Link><Link to="/terms" className="hover:text-white">Terms</Link></span>
         </div>
       </div>

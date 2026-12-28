@@ -1,43 +1,44 @@
 import PageShell from "@/components/site/PageShell";
-import DealCompare from "@/components/site/DealCompare";
 import usePageMeta from "@/hooks/usePageMeta";
 import HeroHome from "@/components/sections/HeroHome";
 import ClientsMap from "@/components/sections/ClientsMap";
+import Problem from "@/components/sections/Problem";
+import LostDealsCalculator from "@/components/sections/LostDealsCalculator";
+import Solution from "@/components/sections/Solution";
 import SampleCall from "@/components/sections/SampleCall";
+import ServiceCards from "@/components/sections/ServiceCards";
 import Results from "@/components/sections/Results";
-import Reviews from "@/components/sections/Reviews";
-import WhatWeRun from "@/components/sections/WhatWeRun";
 import HumanAI from "@/components/sections/HumanAI";
 import AppsOrbit from "@/components/sections/AppsOrbit";
+import HowItWorks from "@/components/sections/HowItWorks";
+import Reviews from "@/components/sections/Reviews";
 import TeamTrust from "@/components/sections/TeamTrust";
-import FirstMonth from "@/components/sections/FirstMonth";
 import FaqList from "@/components/sections/FaqList";
 import AuditSection from "@/components/sections/AuditSection";
+import { FAQ } from "@/content/faq";
 
 export default function Home() {
   usePageMeta({
-    title: "Real Estate Operations, Marketing & AI Support | Pro Agent VA Services",
-    description: "You're not short on leads. You're losing them. One accountable team answers, qualifies and follows up on every lead for U.S. real estate businesses.",
+    title: "Managed Real Estate Operations, Growth & Technology | Pro Agent VA",
+    description: "You're not short on leads. You're losing them. We manage lead response, follow-up, marketing, automation and custom systems for U.S. real estate businesses.",
     path: "",
   });
   return (
     <PageShell>
       <HeroHome />
       <ClientsMap />
-      <section className="bg-deep-alt">
-        <DealCompare nextId="after-story" />
-        <p className="wrap pb-12 text-center text-[15px] text-soft">Example deal with illustrative numbers. Results vary.</p>
-      </section>
-      <div id="after-story" tabIndex={-1} />
+      <Problem />
+      <LostDealsCalculator />
+      <Solution />
       <SampleCall />
+      <ServiceCards />
       <Results />
-      <Reviews />
-      <WhatWeRun />
-      <HumanAI />
       <AppsOrbit />
+      <HumanAI />
+      <HowItWorks />
+      <Reviews />
       <TeamTrust />
-      <FirstMonth />
-      <FaqList />
+      <FaqList items={FAQ.slice(0, 6)} more />
       <AuditSection />
     </PageShell>
   );

@@ -53,12 +53,12 @@ export default function AppsOrbit() {
   );
 
   return (
-    <section className="bg-deep overflow-hidden py-20 sm:py-24" aria-labelledby="orbit-title">
+    <section className="bg-deep section overflow-hidden" aria-labelledby="orbit-title">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
         <Reveal>
-          <h2 id="orbit-title" className="h-section">Every tool you use, we already know it.</h2>
-          <p className="lead mt-4 text-soft">Keep your CRM, dialer and data tools. We work inside them.</p>
-          <Link to="/tools" className="btn btn-ghost mt-8">See every tool</Link>
+          <h2 id="orbit-title" className="h-section">We work inside the tools you already use.</h2>
+          <p className="lead mt-4 text-soft">Keep your CRM, dialer and data. We connect them, automate the steps between them and build what's missing.</p>
+          <Link to="/tools" className="btn btn-ghost mt-8">See the tools we know</Link>
         </Reveal>
         <div className="relative mx-auto aspect-square w-full max-w-[600px]" aria-label={`Tools we work in: ${NAMES.join(", ")}`} role="img">
           <div aria-hidden className="absolute inset-[2%] rounded-full border border-white/15" />

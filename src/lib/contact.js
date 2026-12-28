@@ -13,3 +13,5 @@ export const SOCIALS = [
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61572432755587" },
   { label: "YouTube", href: "https://www.youtube.com/channel/UCLtMaDt2ZKnwnO-tdz6ogbw" },
 ];
+// The main call to action, worded the same way everywhere.
+export const CTA = "Get your free operations audit";

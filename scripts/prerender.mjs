@@ -25,7 +25,7 @@ const organization = {
   logo: `${SITE}/logo.png`,
   image: OG_IMAGE,
   description:
-    "Operations partner for U.S. real estate businesses: lead follow-up, acquisitions, marketing, back office and custom tools.",
+    "Managed operations, growth and technology services for U.S. real estate businesses.",
   telephone: "+1-914-540-6210",
   email: "hello@proagentva.com",
   address: {

@@ -5,9 +5,9 @@ import SocialIcon from "../site/SocialIcon";
 import { SECURITY, TEAM } from "@/content/proof";
 import saif from "@/assets/team/saif-headshot.webp";
 
-export default function TeamTrust({ title = "Know who's running your operation." }) {
+export default function TeamTrust({ title = "The people responsible for your work." }) {
   return (
-    <section className="bg-mist py-20 sm:py-24">
+    <section className="bg-mist section">
       <div className="wrap">
         <SectionHead title={title} />
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
