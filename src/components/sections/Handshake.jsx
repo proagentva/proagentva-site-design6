@@ -26,8 +26,8 @@ export default function Handshake({ onMet }) {
     let raf = 0, cur = 0, drawn = -1, seen = false, loading = false, isMet = false, dead = false;
     const target = () => {
       const r = el.getBoundingClientRect(), vh = window.innerHeight;
-      // 0 as the hands enter the screen, 1 when they reach the middle.
-      return Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.95 - (vh * 0.52 - r.height / 2))));
+      // 0 as the hands enter the screen, 1 a little before they reach the middle.
+      return Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.95 - (vh * 0.64 - r.height / 2))));
     };
     const tick = () => {
       raf = 0;

@@ -124,7 +124,7 @@
 }
 
 /* Handshake */
-.shake { position: relative; margin-top: 8px; width: 100%; height: min(30vw, 540px); }
+.shake { position: relative; margin-top: 8px; width: 100%; height: min(31vw, 680px); }
 .shake-hands { position: absolute; inset: 0 auto 0 50%; height: 100%; aspect-ratio: 10 / 3; translate: -50% 0; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .shake-hands picture, .shake-hands img, .shake-hands canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .shake.met .shake-hands { animation: shake-it 1.5s cubic-bezier(.45, 0, .55, 1) .1s 1; }
